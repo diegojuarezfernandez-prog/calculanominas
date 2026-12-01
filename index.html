@@ -25,7 +25,9 @@
 {"@type":"Question","name":"¿Hasta qué sueldo no se retiene IRPF?","acceptedAnswer":{"@type":"Answer","text":"En 2026, una persona soltera sin hijos no tiene retención si cobra 15.876 € brutos anuales o menos. El límite sube con los hijos y si el cónyuge no tiene ingresos."}},
 {"@type":"Question","name":"¿Cuánto es 2.000 € brutos al mes en neto?","acceptedAnswer":{"@type":"Answer","text":"En 2026, una persona soltera sin hijos con contrato indefinido y 2.000 € brutos al mes en 12 pagas (24.000 € al año) cobra unos 1.600 € netos al mes: se descuentan 130 € de Seguridad Social y una retención de IRPF del 13,51 %."}},
 {"@type":"Question","name":"¿Cuánto cobro en neto con 1.500 € brutos al mes en 14 pagas?","acceptedAnswer":{"@type":"Answer","text":"Son 21.000 € brutos al año. Una persona soltera sin hijos con contrato indefinido cobra unos 1.229 € netos al mes y dos pagas extra de unos 1.343 € netos, con una retención de IRPF del 10,49 %."}},
-{"@type":"Question","name":"¿Cuándo se actualiza la calculadora para 2027?","acceptedAnswer":{"@type":"Answer","text":"En cuanto la Agencia Tributaria publique el algoritmo de retenciones de 2027 y se apruebe la orden de cotización, normalmente entre diciembre y enero. Hasta entonces se aplican las tablas de 2026."}}
+{"@type":"Question","name":"¿Cuánto son 1.700 € brutos al mes en neto?","acceptedAnswer":{"@type":"Answer","text":"Depende de en cuántas pagas cobres. Con 1.700 € brutos al mes en 14 pagas (23.800 € al año), una persona soltera sin hijos con contrato indefinido cobra unos 1.343 € netos al mes y dos pagas extra de unos 1.472 €, con una retención de IRPF del 13,39 %. Si son 1.700 € en 12 pagas (20.400 € al año), le quedan unos 1.427 € netos al mes."}},
+{"@type":"Question","name":"¿Cómo calculo mi salario neto mensual a partir del bruto anual?","acceptedAnswer":{"@type":"Answer","text":"Resta al bruto anual las cotizaciones a la Seguridad Social (un 6,50 % con contrato indefinido) y la retención de IRPF, y divide el resultado entre tus pagas. Por ejemplo, con 30.000 € brutos quedan unos 23.124 € netos al año: 1.629 € al mes en 14 pagas (más dos pagas extra de unos 1.791 €) o 1.927 € en 12. La calculadora hace este cálculo con tu situación personal."}},
+{"@type":"Question","name":"¿Cuándo se actualiza la calculadora para 2027?","acceptedAnswer":{"@type":"Answer","text":"En cuanto la Agencia Tributaria publique el algoritmo de retenciones de 2027 y se apruebe la orden de cotización, normalmente entre diciembre y enero. Ya sabemos que desde enero quien cobre menos de 23.171,89 € al año tendrá una retención menor por la nueva deducción del Real Decreto-ley 38/2026. Hasta entonces se aplican las tablas de 2026."}}
 ]}]}
 </script>
 <script data-goatcounter="https://calculanominas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -33,13 +35,13 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">Calcula<span>Nominas</span>.es</a>
-  <nav><a href="/">Sueldo neto</a><a href="/neto-a-bruto/">Neto a bruto</a><a href="/finiquito/">Finiquito</a><a href="/paro/">Paro</a><a href="/paga-extra/">Paga extra</a><a href="/baja-medica/">Baja médica</a><a href="/cuota-autonomos/">Autónomos</a></nav>
+  <nav><a href="/">Sueldo neto</a><a href="/neto-a-bruto/">Neto a bruto</a><a href="/finiquito/">Finiquito</a><a href="/paro/">Paro</a><a href="/paga-extra/">Paga extra</a><a href="/baja-medica/">Baja médica</a><a href="/cuota-autonomos/">Autónomos</a><a href="/guias/">Guías</a></nav>
 </div></header>
 
 <main class="wrap">
   <h1>Calculadora de sueldo neto 2026</h1>
   <p class="lead">Introduce tu salario bruto anual y descubre cuánto cobrarás cada mes. Usa las retenciones de IRPF y las cotizaciones a la Seguridad Social vigentes en 2026.</p>
-  <p class="updated">Actualizado el 23 de noviembre de 2026 · Datos oficiales de <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf" rel="nofollow noopener" target="_blank">Agencia Tributaria</a> y <a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537" rel="nofollow noopener" target="_blank">Seguridad Social</a> · <a href="/como-calculamos/">Cómo calculamos</a></p>
+  <p class="updated">Actualizado el 1 de diciembre de 2026 · Datos oficiales de <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf" rel="nofollow noopener" target="_blank">Agencia Tributaria</a> y <a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537" rel="nofollow noopener" target="_blank">Seguridad Social</a> · <a href="/como-calculamos/">Cómo calculamos</a></p>
 
   <div class="grid">
     <form class="card" id="calc" onsubmit="return false" aria-label="Datos para el cálculo">
@@ -196,7 +198,7 @@
       <li><strong>Líquido a percibir:</strong> la diferencia entre devengos y deducciones. Es lo que te llega a la cuenta y lo que esta calculadora llama sueldo neto.</li>
       <li><strong>Bases de cotización:</strong> abajo aparecen las bases sobre las que se calculan las cotizaciones. Guárdalas: son las que se usan para calcular tu <a href="/paro/">paro</a>, tus bajas y tu jubilación.</li>
     </ul>
-    <p>Si el porcentaje de IRPF de tu nómina es muy distinto al que te da la calculadora, comprueba que la empresa tiene bien tus datos personales (hijos, discapacidad, situación familiar). Se comunican con el modelo 145, y puedes actualizarlo cuando quieras.</p>
+    <p>Si el porcentaje de IRPF de tu nómina es muy distinto al que te da la calculadora, comprueba que la empresa tiene bien tus datos personales (hijos, discapacidad, situación familiar). Se comunican con el <a href="/guias/modelo-145/">modelo 145</a>, y puedes actualizarlo cuando quieras. Tienes una explicación línea a línea en la guía <a href="/guias/como-leer-una-nomina/">cómo leer una nómina</a>.</p>
 
     <h2>Formas legales de cobrar más neto</h2>
     <p>Con el mismo sueldo bruto puedes cobrar algo más si tu empresa ofrece <strong>retribución flexible</strong>: parte del sueldo se paga en servicios que no tributan en el IRPF dentro de unos límites. Los más habituales son la tarjeta comida (hasta 11 € por día laborable), el transporte público (hasta 1.500 € al año), el seguro médico (hasta 500 € por persona asegurada) y la guardería. Otra opción es aportar a un plan de pensiones de empresa, que reduce la base del IRPF. Pregunta en tu departamento de personal qué tienen disponible.</p>
@@ -214,8 +216,12 @@
     <p>Las nóminas pueden incluir pluses, horas extra, retribuciones en especie o un porcentaje de IRPF más alto que hayas pedido voluntariamente. Además, la empresa recalcula la retención si tu sueldo cambia durante el año.</p>
     <h3>¿El IRPF de la nómina es lo que pago de verdad?</h3>
     <p>No exactamente: la retención es un adelanto. Lo que pagas de verdad se calcula en la declaración de la renta, donde se aplican también las deducciones de tu comunidad autónoma. Si te han retenido de más, Hacienda te devuelve la diferencia.</p>
+    <h3>¿Cuánto son 1.700 € brutos al mes en neto?</h3>
+    <p>Depende de en cuántas pagas cobres. Con 1.700 € brutos al mes en 14 pagas (23.800 € al año), una persona soltera sin hijos con contrato indefinido cobra unos <strong>1.343 € netos al mes</strong> y dos pagas extra de unos 1.472 €, con una retención de IRPF del 13,39 %. Si son 1.700 € en 12 pagas (20.400 € al año), le quedan unos <strong>1.427 € netos al mes</strong>.</p>
+    <h3>¿Cómo calculo mi salario neto mensual a partir del bruto anual?</h3>
+    <p>Resta al bruto anual las cotizaciones a la Seguridad Social (un 6,50 % con contrato indefinido) y la retención de IRPF, y divide el resultado entre tus pagas. Por ejemplo, con 30.000 € brutos quedan unos 23.124 € netos al año: 1.629 € al mes en 14 pagas (más dos pagas extra de unos 1.791 €) o 1.927 € en 12. La calculadora de arriba hace este cálculo con tu situación personal, y en la <a href="/sueldo-neto/">tabla de sueldos netos</a> tienes el resultado para cada cifra de 15.000 a 60.000 €.</p>
     <h3>¿Cuándo se actualiza la calculadora para 2027?</h3>
-    <p>En cuanto la Agencia Tributaria publique el algoritmo de retenciones de 2027 y se apruebe la orden de cotización de la Seguridad Social, normalmente entre diciembre y enero. Hasta entonces se aplican las tablas de 2026.</p>
+    <p>En cuanto la Agencia Tributaria publique el algoritmo de retenciones de 2027 y se apruebe la orden de cotización de la Seguridad Social, normalmente entre diciembre y enero. Ya sabemos que desde enero quien cobre menos de 23.171,89 € al año tendrá una retención menor por la nueva deducción del Real Decreto-ley 38/2026: lo explicamos en la <a href="/guias/salario-minimo-2027-irpf/">guía del salario mínimo de 2027</a>. Hasta entonces se aplican las tablas de 2026.</p>
     <h3>¿Sirve para el País Vasco o Navarra?</h3>
     <p>No. Estos territorios tienen sus propias tablas de retención, distintas de las del resto de España.</p>
     <h3>¿Vas a cambiar de trabajo?</h3>
@@ -229,13 +235,13 @@
         <li><a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf" rel="nofollow noopener" target="_blank">Agencia Tributaria: algoritmo de cálculo de las retenciones de IRPF 2026</a></li>
         <li><a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537" rel="nofollow noopener" target="_blank">Seguridad Social: bases y tipos de cotización 2026</a></li>
       </ul>
-      <p class="note">Revisamos la normativa cada semana. Última actualización: 23 de noviembre de 2026. <a href="/como-calculamos/">Cómo hacemos los cálculos</a>.</p>
+      <p class="note">Revisamos la normativa cada semana. Última actualización: 1 de diciembre de 2026. <a href="/como-calculamos/">Cómo hacemos los cálculos</a>.</p>
     </section>
   </article>
 </main>
 
 <footer><div class="wrap">
-  <p><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a><a href="/como-calculamos/">Quiénes somos y cómo calculamos</a><a href="/insertar/">Pon la calculadora en tu web</a></p>
+  <p><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a><a href="/guias/">Guías</a><a href="/como-calculamos/">Quiénes somos y cómo calculamos</a><a href="/insertar/">Pon la calculadora en tu web</a></p>
   <p>Datos actualizados a 2026 según el algoritmo de retenciones de la Agencia Tributaria y la orden de cotización de la Seguridad Social. Los resultados son orientativos.</p>
 </div></footer>
 
