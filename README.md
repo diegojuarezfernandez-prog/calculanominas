@@ -12,6 +12,7 @@ Web estática con calculadoras laborales y fiscales para España (2026):
 | Baja médica | `baja-medica/index.html` (generada) | `baja-medica/baja.js` |
 | Cuota de autónomos | `cuota-autonomos/index.html` (generada) | `cuota-autonomos/cuota.js` (tramos 2026; 2027 provisional) |
 | Páginas por cifra | `sueldo-neto/<bruto>/`, `neto-a-bruto/<neto>/`, `sueldo-neto/` (generadas) | `calc.js` |
+| Guías (nómina, SMI 2027, finiquito, modelo 145) | `guias/` y `guias/<tema>/` (generadas) | `tools/paginas-guias.js` (cifras con `calc.js` y `finiquito.js`) |
 | Quiénes somos y cómo calculamos | `como-calculamos/` (generada) | — |
 | Calculadora para otras webs | `insertar/` y `widget/sueldo-neto/` (generadas) | `calc.js` |
 

@@ -2,8 +2,8 @@
    Las usa tools/generar.js. */
 "use strict";
 
-const ACTUALIZADO = "23 de noviembre de 2026";
-const ACTUALIZADO_ISO = "2026-11-23";
+const ACTUALIZADO = "1 de diciembre de 2026";
+const ACTUALIZADO_ISO = "2026-12-01";
 const ANIO = 2026;
 const DOMINIO = "https://calculanominas.es";
 
@@ -16,9 +16,9 @@ const ADSENSE = `<!-- Google AdSense -->
 // Estadísticas de visitas sin cookies (GoatCounter). Se añade a todas las páginas menos al widget.
 const ESTADISTICAS = `<script data-goatcounter="https://calculanominas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
 
-const NAV =`<nav><a href="/">Sueldo neto</a><a href="/neto-a-bruto/">Neto a bruto</a><a href="/finiquito/">Finiquito</a><a href="/paro/">Paro</a><a href="/paga-extra/">Paga extra</a><a href="/baja-medica/">Baja médica</a><a href="/cuota-autonomos/">Autónomos</a></nav>`;
+const NAV =`<nav><a href="/">Sueldo neto</a><a href="/neto-a-bruto/">Neto a bruto</a><a href="/finiquito/">Finiquito</a><a href="/paro/">Paro</a><a href="/paga-extra/">Paga extra</a><a href="/baja-medica/">Baja médica</a><a href="/cuota-autonomos/">Autónomos</a><a href="/guias/">Guías</a></nav>`;
 
-const PIE_ENLACES = `<p><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a><a href="/como-calculamos/">Quiénes somos y cómo calculamos</a><a href="/insertar/">Pon la calculadora en tu web</a></p>`;
+const PIE_ENLACES = `<p><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a><a href="/guias/">Guías</a><a href="/como-calculamos/">Quiénes somos y cómo calculamos</a><a href="/insertar/">Pon la calculadora en tu web</a></p>`;
 
 const FUENTES = {
   aeat: ["Agencia Tributaria: algoritmo de cálculo de las retenciones de IRPF 2026",

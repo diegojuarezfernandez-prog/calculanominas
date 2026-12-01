@@ -6,6 +6,31 @@
 const SN = require("../calc.js");
 const T = require("./plantilla.js");
 const { num, eur, eur2, pct, ANIO } = T;
+const G = require("./paginas-guias.js");
+
+// Cotización de la empresa en un contrato indefinido (2026): contingencias comunes 23,60 + MEI 0,75
+// + desempleo 5,50 + FOGASA 0,20 + FP 0,60, más accidentes de trabajo en oficina 1,00
+const TIPO_EMPRESA = 31.65;
+const costeEmpresa = (bruto) => bruto * (1 + TIPO_EMPRESA / 100);
+
+// Estimación de la retención de 2027 con las reglas de 2026 y la minoración del RDL 38/2026
+function retencion2027(r) {
+  const d = G.deduccion2027(r.bruto);
+  const cuota = r.exento ? 0 : Math.max(0, r.cuota - d);
+  const tipo = r.bruto > 0 ? Math.floor(cuota / r.bruto * 10000 + 1e-9) / 100 : 0;
+  return { deduccion: d, tipo, ahorro: r.bruto * (r.tipoIrpf - tipo) / 100 };
+}
+
+function bloque2027(r) {
+  const e = retencion2027(r);
+  if (r.bruto >= G.LIMITE_DED_2027) {
+    return `<p>Con ${eur(r.bruto)} brutos <strong>no te afecta la nueva deducción del IRPF</strong> de 2027, que solo se aplica a salarios de menos de 23.171,89 € al año. Lo que sí cambia es la cotización del MEI, que para el trabajador pasa del 0,15 % al 0,17 %: unos ${eur2(Math.min(r.bruto, 5101.2 * 12) * 0.0002)} más al año. La retención exacta de 2027 se conocerá cuando la Agencia Tributaria publique su algoritmo; actualizaremos esta página entonces.</p>`;
+  }
+  if (r.tipoIrpf === 0) {
+    return `<p>Con ${eur(r.bruto)} brutos ya no tienes retención de IRPF en ${ANIO}, y en 2027 seguirás sin tenerla: además, la nueva deducción de ${eur2(e.deduccion)} del <a href="/guias/salario-minimo-2027-irpf/">Real Decreto-ley 38/2026</a> evita que tengas que pagar en la declaración de la renta. El salario mínimo sube a 18.004 € al año, así que si cobras el mínimo de tu convenio, comprueba que tu sueldo no quede por debajo.</p>`;
+  }
+  return `<p>Con ${eur(r.bruto)} brutos tendrás derecho a la <strong>nueva deducción de ${eur2(e.deduccion)}</strong> que aprobó el <a href="/guias/salario-minimo-2027-irpf/">Real Decreto-ley 38/2026</a> para salarios de menos de 23.171,89 €, y la empresa tiene que restarla en la nómina desde enero. Con las tablas de ${ANIO}, tu retención bajaría del ${pct(r.tipoIrpf)} a aproximadamente el <strong>${pct(e.tipo)}</strong>: unos <strong>${eur(e.ahorro)} más netos al año</strong>. Es una estimación: la cifra definitiva dependerá del algoritmo de retenciones de 2027.</p>`;
+}
 
 const BRUTOS = [15000, 16000, 18000, 20000, 21000, 22000, 24000, 25000, 26000, 27000, 28000,
   30000, 32000, 35000, 38000, 40000, 42000, 45000, 50000, 55000, 60000];
@@ -134,6 +159,15 @@ ${T.cabecera()}
     <h2>¿Cuánto ganarías con una subida?</h2>
     <p>Si tu sueldo pasara de ${num(b)} € a ${num(b + 1000)} € brutos al año, cobrarías <strong>${eur(masNeto)} netos más al año</strong> (${eur(masNeto / 14)} más en cada paga): te quedarías con el ${num(masNeto / 10)} % de la subida. El resto se va en Seguridad Social e IRPF.</p>
 
+    <h2>${num(b)} € frente al salario mínimo</h2>
+    <p>El salario mínimo interprofesional de ${ANIO} es de ${eur(G.SMI_2026_ANUAL)} brutos al año (1.221 € en 14 pagas), así que ${num(b)} € equivalen a <strong>${String(Math.round(b / G.SMI_2026_ANUAL * 100) / 100).replace(".", ",")} veces el SMI</strong>${b < G.SMI_2026_ANUAL ? `. Es decir, está <strong>por debajo del salario mínimo</strong>: a jornada completa nadie puede cobrar menos de ${eur(G.SMI_2026_ANUAL)} al año, así que un sueldo de ${num(b)} € solo es posible con jornada parcial. En 2027 el mínimo sube a ${eur(G.SMI_2027_ANUAL)} al año (1.286 € al mes)` : b < G.SMI_2027_ANUAL ? `. Ojo: en 2027 el salario mínimo sube a ${eur(G.SMI_2027_ANUAL)} al año (1.286 € al mes), por encima de esta cifra, así que un sueldo de ${num(b)} € a jornada completa tendría que subir en enero` : ` y ${String(Math.round(b / G.SMI_2027_ANUAL * 100) / 100).replace(".", ",")} veces el de 2027 (${eur(G.SMI_2027_ANUAL)} al año)`}.</p>
+
+    <h2>Cuánto le cuesta a la empresa</h2>
+    <p>Además de tu sueldo bruto, la empresa paga sus propias cotizaciones: en un contrato indefinido, alrededor del ${pct(TIPO_EMPRESA)} de tu base (incluida la tarifa de accidentes de trabajo de una actividad de oficina). Con ${num(b)} € brutos, el <strong>coste total para la empresa es de unos ${eur(costeEmpresa(b))} al año</strong>. De cada 100 € que paga la empresa por tu trabajo, a tu cuenta llegan unos ${num(r14.netoAnual / costeEmpresa(b) * 100)} €.</p>
+
+    <h2>Qué cambia en 2027</h2>
+    ${bloque2027(r14)}
+
     <h2>Preguntas frecuentes</h2>
 ${T.faqHtml(preguntas)}
 
@@ -225,6 +259,12 @@ ${T.cabecera()}
     </ol>
     <p>Para cobrar 100 € netos más al mes (${num(n + 100)} €) necesitarías unos <strong>${eur(mas.bruto - r14.bruto)} brutos más al año</strong>.</p>
 
+    <h2>Cuánto le cuesta a la empresa pagarte ${num(n)} € netos</h2>
+    <p>Para que cobres ${num(n)} € netos al mes en 14 pagas, la empresa no solo paga los ${eur(r14.bruto)} brutos: también sus propias cotizaciones a la Seguridad Social, alrededor del ${pct(TIPO_EMPRESA)} en un contrato indefinido de oficina. En total, unos <strong>${eur(costeEmpresa(r14.bruto))} al año</strong> (${eur(costeEmpresa(r14.bruto) / 12)} al mes). Es una cifra útil si negocias un sueldo o comparas con trabajar como autónomo, donde tú pagas toda la <a href="/cuota-autonomos/">cuota</a>.</p>
+
+    <h2>Qué cambia en 2027</h2>
+    ${bloque2027(r14)}
+
     <h2>Preguntas frecuentes</h2>
 ${T.faqHtml(preguntas)}
 
@@ -254,7 +294,15 @@ function paginaIndice() {
     const r14 = brutoPara(n), r12 = brutoPara(n, { pagas: 12 });
     return `      <tr><td><a href="/neto-a-bruto/${n}/">${num(n)} €</a></td><td>${eur(r14.bruto)}</td><td>${eur(r12.bruto)}</td></tr>`;
   }).join("\n");
-  const jsonld = { "@context": "https://schema.org", "@graph": [T.migas([["Inicio", "/"], ["Tabla de sueldos netos", path]])] };
+  const r24 = calc(24000), r24b = calc(24000, { pagas: 12 }), r30 = calc(30000);
+  const preguntas = [
+    [`¿Cuánto se cobra neto al mes con cada sueldo bruto en ${ANIO}?`,
+      `Depende del sueldo, de las pagas y de tu situación familiar. Para una persona soltera sin hijos con contrato indefinido, 20.000 € brutos al año son unos ${eur(calc(20000).netoMensual)} netos al mes en 14 pagas; 24.000 €, unos ${eur(r24.netoMensual)}; 30.000 €, unos ${eur(r30.netoMensual)}; y 40.000 €, unos ${eur(calc(40000).netoMensual)}. En la tabla tienes todas las cifras de 15.000 a 60.000 €, también en 12 pagas.`],
+    ["¿Por qué el neto en 12 pagas es mayor cada mes?", `Porque las dos pagas extra se reparten entre las doce nóminas. El neto anual es el mismo: con 24.000 € son ${eur(r24.netoMensual)} al mes en 14 pagas más dos extras de ${eur(r24.pagaExtra)}, o ${eur(r24b.netoMensual)} al mes en 12 pagas.`],
+    ["¿La tabla sirve para cualquier comunidad autónoma?", "Sirve para todo el territorio común. La retención de la nómina es la misma en todas las comunidades; lo que cambia según la comunidad es lo que pagas al final en la declaración de la renta. No sirve para el País Vasco ni Navarra, que tienen sus propias tablas."],
+    ["¿Cambiará la tabla en 2027?", `Sí. Con los salarios de menos de 23.171,89 € la retención bajará en enero por la nueva deducción del IRPF (lo explicamos en la <a href="/guias/salario-minimo-2027-irpf/">guía del salario mínimo de 2027</a>), y la cotización del MEI sube ligeramente. Actualizaremos la tabla en cuanto se publique el algoritmo de retenciones de 2027.`]
+  ];
+  const jsonld = { "@context": "https://schema.org", "@graph": [T.migas([["Inicio", "/"], ["Tabla de sueldos netos", path]]), T.faqJson(preguntas)] };
   return `${T.head({ title: titulo, desc, path, jsonld })}
 ${T.cabecera()}
 
@@ -280,6 +328,12 @@ ${filas}
 ${filasN}
     </table></div>
     <p>Para otras cantidades, usa la <a href="/neto-a-bruto/">calculadora de neto a bruto</a>.</p>
+
+    <h2>Cómo leer la tabla</h2>
+    <p>Todas las cifras son para una persona soltera, sin hijos, menor de 65 años y con contrato indefinido en territorio común, con las retenciones de IRPF y las cotizaciones de ${ANIO}. El neto mensual en 14 pagas no incluye las pagas extra, que se cobran aparte en verano y en Navidad. Si tienes hijos, la retención es menor y el neto, mayor: entra en cada cifra para verlo, o calcula tu caso con la <a href="/">calculadora de sueldo neto</a>. Para entender cada línea de tu nómina, tienes la guía <a href="/guias/como-leer-una-nomina/">cómo leer una nómina</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+${T.faqHtml(preguntas)}
 
     ${T.bloqueFuentes(["aeat", "ss"])}
   </article>

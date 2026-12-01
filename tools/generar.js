@@ -9,6 +9,7 @@ const path = require("path");
 const T = require("./plantilla.js");
 const C = require("./paginas-cifra.js");
 const N = require("./paginas-nuevas.js");
+const G = require("./paginas-guias.js");
 
 const RAIZ = path.join(__dirname, "..");
 const escribir = (ruta, html) => {
@@ -27,6 +28,8 @@ escribir("como-calculamos/index.html", N.comoCalculamos());
 escribir("insertar/index.html", N.insertar());
 escribir("widget/sueldo-neto/index.html", N.widget());
 escribir("cuota-autonomos/index.html", require("./pagina-autonomos.js").cuotaAutonomos());
+escribir("guias/index.html", G.indiceGuias());
+G.GUIAS.forEach((g, i) => escribir(`guias/${g.slug}/index.html`, G.paginaGuia(g, i)));
 
 // 2. Páginas existentes: menú, pie, fecha de actualización y fuentes
 const EXISTENTES = {
@@ -64,6 +67,7 @@ for (const [ruta, fuentes] of Object.entries(EXISTENTES)) {
 // 3. Sitemap
 const urls = ["/", "/neto-a-bruto/", "/finiquito/", "/paro/", "/paga-extra/", "/baja-medica/", "/cuota-autonomos/", "/sueldo-neto/",
   ...C.BRUTOS.map((b) => `/sueldo-neto/${b}/`), ...C.NETOS.map((n) => `/neto-a-bruto/${n}/`),
+  "/guias/", ...G.GUIAS.map((g) => `/guias/${g.slug}/`),
   "/como-calculamos/", "/insertar/"];
 escribir("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -71,4 +75,4 @@ ${urls.map((u) => `  <url><loc>${T.DOMINIO}${u}</loc><lastmod>${T.ACTUALIZADO_IS
 </urlset>
 `);
 
-console.log(`Generadas ${C.BRUTOS.length + C.NETOS.length + 7} páginas; sitemap con ${urls.length} direcciones.`);
+console.log(`Generadas ${C.BRUTOS.length + C.NETOS.length + 8 + G.GUIAS.length} páginas; sitemap con ${urls.length} direcciones.`);
