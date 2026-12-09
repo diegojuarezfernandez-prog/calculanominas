@@ -89,3 +89,9 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px}
 .sources{margin-top:40px;border-top:1px solid var(--line);padding-top:4px}
 .sources ul{padding-left:20px}
 textarea.code{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.patrocinado{margin-top:20px;border-left:4px solid var(--accent)}
+.patrocinado p{margin:0 0 12px}
+.patrocinado .pat-etq{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:6px}
+.btn-pat{display:inline-block;background:var(--brand);color:var(--card);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:10px}
+.btn-pat:hover{opacity:.9}
+.patrocinado .note{margin:12px 0 0}
