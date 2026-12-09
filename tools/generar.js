@@ -50,6 +50,8 @@ for (const [ruta, fuentes] of Object.entries(EXISTENTES)) {
   let h = fs.readFileSync(f, "utf8");
   h = h.replace(/<nav>[\s\S]*?<\/nav>/, T.NAV);
   if (!h.includes("gc.zgo.at/count.js")) h = h.replace("</head>", T.ESTADISTICAS + "\n</head>");
+  h = h.replace(/\n?<link rel="(?:icon|apple-touch-icon|manifest)" href="[^"]*"[^>]*>/g, "");
+  h = h.replace("</head>", T.FAVICON + "\n</head>");
   h = h.replace(/(<footer><div class="wrap">\s*)<p>[\s\S]*?<\/p>/, "$1" + T.PIE_ENLACES);
   if (fuentes) {
     h = h.replace(/\n\s*<p class="updated">[\s\S]*?<\/p>/, "");

@@ -7,7 +7,10 @@ const ACTUALIZADO_ISO = "2026-12-09";
 const ANIO = 2026;
 const DOMINIO = "https://calculanominas.es";
 
-const FAVICON = `<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f6f50'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>€</text></svg>">`;
+const FAVICON = `<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">`;
 
 const ADSENSE = `<!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-2514120482306577">
@@ -117,6 +120,6 @@ function migas(items) {
 }
 
 module.exports = {
-  ACTUALIZADO, ACTUALIZADO_ISO, ANIO, DOMINIO, NAV, ESTADISTICAS, PIE_ENLACES, FUENTES,
+  ACTUALIZADO, ACTUALIZADO_ISO, ANIO, DOMINIO, NAV, ESTADISTICAS, FAVICON, PIE_ENLACES, FUENTES,
   num, eur, eur2, pct, head, cabecera, pie, actualizado, bloqueFuentes, faqJson, faqHtml, migas
 };
