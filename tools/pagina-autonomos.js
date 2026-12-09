@@ -85,6 +85,13 @@ ${T.cabecera()}
     </section>
   </div>
 
+  <aside class="card patrocinado" aria-label="Recomendación patrocinada">
+    <p class="pat-etq">Recomendado para autónomos</p>
+    <p><strong>¿Te das de alta o quieres quitarte trabajo con las facturas y los impuestos?</strong> Quipu es un programa online para autónomos con el que puedes hacer tus facturas, registrar los gastos y preparar los modelos trimestrales.</p>
+    <a class="btn-pat" href="https://getquipu.com/?via=diego-juarez-fernandez" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="afiliado-quipu" data-goatcounter-title="Quipu (cuota autónomos)">Probar Quipu</a>
+    <p class="note">Enlace patrocinado: si contratas Quipu desde este enlace, CalculaNominas.es recibe una comisión, sin coste adicional para ti.</p>
+  </aside>
+
   <article>
     <h2>Cómo se calcula la cuota de autónomos</h2>
     <p>Desde 2023 los autónomos cotizan según sus <strong>ingresos reales</strong>. El cálculo tiene cuatro pasos:</p>
