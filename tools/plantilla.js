@@ -62,6 +62,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : `<link rel="canoni
 <meta property="og:title" content="${ogTitle || title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="CalculaNominas">
 <meta property="og:url" content="${DOMINIO}${path}">`}
 ${FAVICON}
 <link rel="stylesheet" href="/styles.css">
