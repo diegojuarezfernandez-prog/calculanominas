@@ -33,8 +33,8 @@ G.GUIAS.forEach((g, i) => escribir(`guias/${g.slug}/index.html`, G.paginaGuia(g,
 
 // 2. Páginas existentes: menú, pie, fecha de actualización y fuentes
 const EXISTENTES = {
-  "index.html": ["aeat", "ss"],
-  "neto-a-bruto/index.html": ["aeat", "ss"],
+  "index.html": ["aeat", "aeat27", "ss"],
+  "neto-a-bruto/index.html": ["aeat", "aeat27", "ss"],
   "finiquito/index.html": ["et"],
   "paro/index.html": ["sepe", "lgss"],
   "aviso-legal.html": null, "privacidad.html": null, "cookies.html": null, "404.html": null

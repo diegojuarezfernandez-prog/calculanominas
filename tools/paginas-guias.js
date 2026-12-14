@@ -127,18 +127,17 @@ GUIAS.push({
   resumen: "Qué cambia en enero: SMI de 1.286 €, la nueva deducción del IRPF y a quién beneficia.",
   cuerpo() {
     const filas = [SMI_2027_ANUAL, 19000, 20000, 21000, 22000, 23000, 24000].map((b) => {
-      const r = calc(b), d = deduccion2027(b);
-      const cuota27 = r.exento ? 0 : Math.max(0, r.cuota - d);
-      const tipo27 = Math.floor(cuota27 / b * 10000 + 1e-9) / 100;
+      const r = calc(b), d = deduccion2027(b), r27 = calc(b, { anio: 2027 });
+      const tipo27 = r27.tipoIrpf;
       return `      <tr><td>${eur(b)}</td><td>${r.exento ? "0,00 %" : pct(r.tipoIrpf)}</td><td>${eur2(d)}</td><td><strong>${pct(tipo27)}</strong></td><td>${eur(b * (r.tipoIrpf - tipo27) / 100)}</td></tr>`;
     }).join("\n");
-    const r20 = calc(20000), d20 = deduccion2027(20000);
+    const r20 = calc(20000), d20 = deduccion2027(20000), r20b = calc(20000, { anio: 2027 });
     const preguntas = [
       ["¿Cuánto es el salario mínimo en 2027?", `1.286 € brutos al mes en 14 pagas, es decir, 18.004 € al año, o 42,87 € al día. Lo fija el Real Decreto 1013/2026 y se aplica desde el 1 de enero de 2027. En 2026 era de 1.221 € al mes (17.094 € al año).`],
       ["¿Quien cobra el salario mínimo paga IRPF en 2027?", "No. El Real Decreto-ley 38/2026 sube la deducción por rendimientos del trabajo a 1.033,58 € para quien cobre hasta 18.004 € al año, y obliga a restarla también en la retención de la nómina. Con el salario mínimo la retención queda en cero y no hace falta esperar a la declaración de la renta."],
       ["¿Hasta qué sueldo se aplica la nueva deducción?", "Hasta 23.171,89 € brutos al año de salario. Entre 18.004 € y ese límite la deducción baja 20 céntimos por cada euro que superes los 18.004 €, para que una subida de sueldo nunca te haga cobrar menos neto."],
       ["¿Cuándo lo notaré en la nómina?", "En la primera nómina de 2027. La empresa tiene que aplicar la nueva minoración de la cuota de retención desde el 1 de enero; no tienes que pedir nada ni presentar un nuevo modelo 145."],
-      ["¿La calculadora de sueldo neto ya lo tiene en cuenta?", `Todavía no: la calculadora usa las tablas de ${ANIO}. La actualizaremos en cuanto la Agencia Tributaria publique el algoritmo de retenciones de 2027 y se apruebe la orden de cotización de 2027.`]
+      ["¿La calculadora de sueldo neto ya lo tiene en cuenta?", "Sí. En la <a href=\"/\">calculadora de sueldo neto</a> elige 2027 en «Año de la nómina»: aplica el algoritmo de retenciones de 2027 que ha publicado la Agencia Tributaria, con esta rebaja incluida."]
     ];
     const html = `
     <p>El 1 de enero de 2027 llegan dos cambios que afectan a millones de nóminas: <strong>sube el salario mínimo interprofesional (SMI)</strong> y entra en vigor una <strong>nueva deducción del IRPF</strong> para que quien lo cobre no pague impuestos ni tenga retención. Te explicamos los dos, con las cifras exactas publicadas en el BOE.</p>
@@ -165,12 +164,12 @@ GUIAS.push({
     <p>El mismo decreto cambia el artículo 85 del Reglamento del IRPF para que la empresa <strong>reste la deducción de la cuota de retención</strong> de cada nómina. Hasta ahora, una persona con el salario mínimo podía tener una pequeña retención y recuperarla en la declaración de la renta; desde enero de 2027 la retención queda directamente en cero.</p>
 
     <h2>¿Cuánto bajará tu retención?</h2>
-    <p>Esta tabla es una <strong>estimación</strong>: parte de las tablas de retención de ${ANIO} (persona soltera, sin hijos, contrato indefinido, 14 pagas) y les aplica la nueva minoración. La cifra definitiva dependerá del algoritmo de retenciones de 2027 que publique la Agencia Tributaria.</p>
+    <p>Esta tabla compara la retención de ${ANIO} con la de 2027 calculada con el <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2027/ALGORITMO_2027.pdf" rel="nofollow noopener" target="_blank">algoritmo de retenciones de 2027 de la Agencia Tributaria</a>, que ya incluye la nueva minoración (persona soltera, sin hijos, contrato indefinido, 14 pagas). Puedes probar tu caso en la <a href="/?anio=2027">calculadora de sueldo neto</a> eligiendo 2027.</p>
     <div class="scroll"><table class="tabla">
-      <tr><th>Salario bruto anual</th><th>Retención con las reglas de ${ANIO}</th><th>Deducción 2027</th><th>Retención estimada 2027</th><th>Ahorro al año</th></tr>
+      <tr><th>Salario bruto anual</th><th>Retención con las reglas de ${ANIO}</th><th>Deducción 2027</th><th>Retención 2027</th><th>Ahorro al año</th></tr>
 ${filas}
     </table></div>
-    <p>Como ves, el efecto se nota sobre todo entre 18.000 y 22.000 €. Con ${num(20000)} € brutos, por ejemplo, la retención pasaría del ${pct(r20.tipoIrpf)} a alrededor del ${pct(Math.floor(Math.max(0, r20.cuota - d20) / 20000 * 10000 + 1e-9) / 100)}: unos ${eur(Math.min(r20.cuota, d20))} más netos al año en la nómina.</p>
+    <p>Como ves, el efecto se nota sobre todo entre 18.000 y 22.000 €. Con ${num(20000)} € brutos, por ejemplo, la retención pasa del ${pct(r20.tipoIrpf)} al ${pct(r20b.tipoIrpf)}: unos ${eur(r20.irpfAnual - r20b.irpfAnual)} menos de retención al año en la nómina.</p>
 
     <h2>Qué no cambia</h2>
     <p>Las cotizaciones a la Seguridad Social no dependen de esta medida. En 2027 el MEI sube al 1 % (la parte del trabajador pasa del 0,15 % al 0,17 %, según el calendario ya fijado en la ley), pero la orden de cotización de 2027 con la base máxima todavía no se ha publicado. Tampoco cambian la escala general del IRPF ni los tipos de los demás tramos de renta.</p>

@@ -7,7 +7,9 @@
   function leer() {
     var pagas = document.querySelector('input[name="pagas"]:checked');
     var contrato = document.querySelector('input[name="contrato"]:checked');
+    var anio = document.querySelector('input[name="anio"]:checked');
     return {
+      anio: anio ? +anio.value : 2026,
       bruto: parseFloat(String($("bruto").value).replace(/\./g, "").replace(",", ".")) || 0,
       pagas: pagas ? +pagas.value : 14,
       temporal: contrato ? contrato.value === "temporal" : false,
@@ -36,6 +38,14 @@
     $("solid-row").hidden = !(r.solidaridad > 0);
     $("d-solid").textContent = eur.format(r.solidaridad);
     $("exento").hidden = !r.exento;
+    var n27 = $("nota2027");
+    if (n27) {
+      n27.hidden = r.anio !== 2027;
+      n27.textContent = r.anio !== 2027 ? "" :
+        "2027: algoritmo de retenciones de 2027 de la Agencia Tributaria y MEI del 0,17 %." +
+        (r.reduccionSmi > 0 ? " Incluye la nueva rebaja de " + eur.format(r.reduccionSmi) + " en la retención para sueldos de menos de 23.171,89 € (Real Decreto-ley 38/2026)." : "") +
+        (r.solidaridad > 0 ? " La base máxima y la cuota de solidaridad son las de 2026 hasta que se publique la orden de cotización de 2027." : "");
+    }
     var b = r.bruto || 1;
     $("b-neto").style.width = (r.netoAnual / b * 100) + "%";
     $("b-irpf").style.width = (r.irpfAnual / b * 100) + "%";
@@ -53,5 +63,10 @@
   // Cifra desde el enlace: /?bruto=30000 (lo usan las páginas por cifra)
   var q = /[?&]bruto=(\d+(?:[.,]\d+)?)/.exec(location.search);
   if (q) $("bruto").value = q[1];
+  // Año: el de la fecha actual (2027 desde el 1 de enero de 2027) o ?anio=2026|2027 en el enlace
+  var qa = /[?&]anio=(2026|2027)/.exec(location.search);
+  var anioDef = qa ? qa[1] : (new Date() >= new Date(2027, 0, 1) ? "2027" : "2026");
+  var rAnio = document.querySelector('input[name="anio"][value="' + anioDef + '"]');
+  if (rAnio) rAnio.checked = true;
   pintar();
 })();
