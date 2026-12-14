@@ -36,6 +36,7 @@ const FUENTE_RDL38 = ["BOE: Real Decreto-ley 38/2026 (deducción del IRPF para q
 const FUENTE_SMI27 = ["BOE: Real Decreto 1013/2026 (salario mínimo interprofesional para 2027)", "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24189"];
 const FUENTE_036 = ["Agencia Tributaria: modelo 036, declaración censal de alta", "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G322.shtml"];
 const FUENTE_IMPORTASS = ["Seguridad Social: Import@ss, trabajo autónomo (alta y trámites)", "https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo"];
+const FUENTE_LIRPF = ["BOE: Ley 35/2006 del IRPF, artículo 96 (obligación de declarar)", "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"];
 const FUENTE_145 = ["Agencia Tributaria: modelo 145, comunicación de datos al pagador", "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/GF01.shtml"];
 
 function fuentesExtra(lista) {
@@ -137,6 +138,7 @@ GUIAS.push({
       ["¿Quien cobra el salario mínimo paga IRPF en 2027?", "No. El Real Decreto-ley 38/2026 sube la deducción por rendimientos del trabajo a 1.033,58 € para quien cobre hasta 18.004 € al año, y obliga a restarla también en la retención de la nómina. Con el salario mínimo la retención queda en cero y no hace falta esperar a la declaración de la renta."],
       ["¿Hasta qué sueldo se aplica la nueva deducción?", "Hasta 23.171,89 € brutos al año de salario. Entre 18.004 € y ese límite la deducción baja 20 céntimos por cada euro que superes los 18.004 €, para que una subida de sueldo nunca te haga cobrar menos neto."],
       ["¿Cuándo lo notaré en la nómina?", "En la primera nómina de 2027. La empresa tiene que aplicar la nueva minoración de la cuota de retención desde el 1 de enero; no tienes que pedir nada ni presentar un nuevo modelo 145."],
+      ["¿Cuál es el mínimo para hacer la declaración de la renta en 2027?", "En la declaración que se presenta en 2027 (ingresos de 2026) los límites no cambian: estás obligado si tus rendimientos del trabajo superan 22.000 € al año con un solo pagador, o 15.876 € si has tenido dos o más pagadores y el segundo y los siguientes te han pagado más de 1.500 € en total (el SEPE cuenta como pagador si has cobrado el paro). Con el salario mínimo de 2026 (17.094 €) y un solo pagador no estás obligado. Aunque no lo estés, te conviene presentarla si te sale a devolver."],
       ["¿La calculadora de sueldo neto ya lo tiene en cuenta?", "Sí. En la <a href=\"/\">calculadora de sueldo neto</a> elige 2027 en «Año de la nómina»: aplica el algoritmo de retenciones de 2027 que ha publicado la Agencia Tributaria, con esta rebaja incluida."]
     ];
     const html = `
@@ -177,7 +179,7 @@ ${filas}
 
     <h2>Calcula tu caso</h2>
     <p>Mientras se publican las tablas de 2027, puedes ver tu sueldo neto actual con la <a href="/">calculadora de sueldo neto</a> o consultar la <a href="/sueldo-neto/">tabla de sueldos netos</a>, que ya incluye una estimación para 2027 en cada cifra hasta 23.000 €.</p>`;
-    return { html, preguntas, fuentes: [FUENTE_SMI27, FUENTE_RDL38, F("aeat")] };
+    return { html, preguntas, fuentes: [FUENTE_SMI27, FUENTE_RDL38, F("aeat"), FUENTE_LIRPF] };
   }
 });
 
@@ -543,7 +545,8 @@ GUIAS.push({
       ["¿Qué son las pagas extra prorrateadas?", "Es repartir el importe de las dos pagas extra entre las 12 nóminas del año, en lugar de cobrarlas en junio o julio y en diciembre. Cada nómina es más alta, pero en verano y Navidad no hay paga extra."],
       ["¿Puede la empresa prorratear las pagas sin preguntarme?", "El Estatuto de los Trabajadores dice que hay al menos dos pagas extra al año, pero que el convenio colectivo puede acordar que se prorrateen en las doce mensualidades. Si tu convenio no lo prevé, es algo que se pacta en el contrato."],
       ["¿En la paga extra se paga Seguridad Social?", "No en ese momento: la cotización de las pagas extra ya se reparte entre las doce nóminas del año, porque la base de cotización incluye su parte proporcional. Por eso en la paga extra solo se descuenta el IRPF."],
-      ["Si me voy de la empresa, ¿pierdo las pagas extra?", "No. Si no las tienes prorrateadas, en el finiquito te pagan la parte que hayas generado hasta tu último día. Si las tienes prorrateadas, ya las has ido cobrando cada mes."]
+      ["Si me voy de la empresa, ¿pierdo las pagas extra?", "No. Si no las tienes prorrateadas, en el finiquito te pagan la parte que hayas generado hasta tu último día. Si las tienes prorrateadas, ya las has ido cobrando cada mes."],
+      ["¿En el paro se cobran 12 o 14 pagas?", "En 12. El SEPE paga el paro una vez al mes y no hay pagas extra. Pero no las pierdes: la prestación se calcula con tus bases de cotización, que ya incluyen la parte proporcional de las pagas extra, así que van repartidas en cada pago mensual. Puedes calcular lo que te corresponde con la <a href=\"/paro/\">calculadora de paro</a>."]
     ];
     const html = `
     <p>Cuando te ofrecen un sueldo de, por ejemplo, ${eur(b)} brutos al año, puedes cobrarlo en <strong>14 pagas</strong> (12 nóminas y dos pagas extra, en verano y en Navidad) o en <strong>12 pagas</strong> con las extra <strong>prorrateadas</strong>. La pregunta es siempre la misma: ¿se cobra más de una forma o de otra? La respuesta corta es que no.</p>

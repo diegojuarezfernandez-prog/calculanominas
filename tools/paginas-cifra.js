@@ -189,6 +189,7 @@ function paginaNeto(n, i) {
   const r14 = brutoPara(n), r12 = brutoPara(n, { pagas: 12 });
   const h1 = brutoPara(n, { hijos: 1 }), h2 = brutoPara(n, { hijos: 2 }), tmp = brutoPara(n, { temporal: true });
   const mas = brutoPara(n + 100);
+  const inv14 = calc(n * 14), inv12 = calc(n * 12, { pagas: 12 });
   const path = `/neto-a-bruto/${n}/`;
   const titulo = `¿Cuánto es ${num(n)} € netos en bruto en ${ANIO}?`;
   const desc = `Para cobrar ${num(n)} € netos al mes en ${ANIO} necesitas unos ${eur(r14.bruto)} brutos al año en 14 pagas o ${eur(r12.bruto)} en 12 pagas (soltero, sin hijos). Con tabla por hijos y cálculo.`;
@@ -200,7 +201,9 @@ function paginaNeto(n, i) {
       r14.exento ? `Ninguno: con ese sueldo una persona soltera sin hijos está por debajo del límite sin retención (15.876 € brutos al año).`
         : `Con ${eur(r14.bruto)} brutos al año en 14 pagas la retención es del <strong>${pct(r14.tipoIrpf)}</strong> (${eur(r14.irpfAnual)} al año), y la Seguridad Social se lleva otros ${eur(r14.ssAnual)}.`],
     [`¿Con hijos necesito menos bruto para cobrar ${num(n)} € netos?`,
-      `Sí, porque los hijos reducen la retención de IRPF. Con un hijo bastan unos ${eur(h1.bruto)} brutos al año y con dos, unos ${eur(h2.bruto)} (14 pagas).`]
+      `Sí, porque los hijos reducen la retención de IRPF. Con un hijo bastan unos ${eur(h1.bruto)} brutos al año y con dos, unos ${eur(h2.bruto)} (14 pagas).`],
+    [`¿Y cuánto son ${num(n)} € brutos al mes en neto?`,
+      `Si lo que cobras son ${num(n)} € <strong>brutos</strong> al mes, te quedan unos <strong>${eur(inv14.netoMensual)} netos al mes en 14 pagas</strong> (${eur(n * 14)} brutos al año) o <strong>${eur(inv12.netoMensual)} en 12 pagas</strong> (${eur(n * 12)} al año), si eres soltero o soltera, sin hijos y con contrato indefinido. Calcula tu caso en la <a href="/?bruto=${n * 14}">calculadora de sueldo neto</a>.`]
   ];
   const jsonld = { "@context": "https://schema.org", "@graph": [
     T.migas([["Inicio", "/"], ["Neto a bruto", "/neto-a-bruto/"], [`${num(n)} € netos`, path]]),
@@ -214,6 +217,7 @@ ${T.cabecera()}
   <h1>${titulo}</h1>
   <p class="lead">Para cobrar <strong>${num(n)} € netos al mes</strong> necesitas unos <strong>${eur(r14.bruto)} brutos al año en 14 pagas</strong> o <strong>${eur(r12.bruto)} en 12 pagas</strong>, si eres soltero o soltera, sin hijos y con contrato indefinido.</p>
   ${T.actualizado(["aeat", "ss"])}
+  <p class="note">¿Buscabas al revés? ${num(n)} € <strong>brutos</strong> al mes son unos ${eur(inv14.netoMensual)} netos en 14 pagas (${eur(inv12.netoMensual)} en 12 pagas). <a href="/?bruto=${n * 14}">Calcúlalo con tus datos</a>.</p>
 
   <div class="grid">
     <section class="card result">
