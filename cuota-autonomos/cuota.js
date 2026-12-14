@@ -28,7 +28,7 @@
   ];
   var ANIOS = {
     2026: { tipo: 31.50, mei: 0.90, provisional: false, baseSocietario: 1424.40, smi: 17094 },
-    2027: { tipo: 31.60, mei: 1.00, provisional: true, baseSocietario: 1424.40, smi: 17094 }
+    2027: { tipo: 31.60, mei: 1.00, provisional: true, baseSocietario: 1424.40, smi: 18004 }
   };
   var TARIFA_PLANA = 80, BASE_MEI_TARIFA = 960.78;
 
