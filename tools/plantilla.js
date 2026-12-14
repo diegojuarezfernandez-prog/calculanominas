@@ -2,8 +2,8 @@
    Las usa tools/generar.js. */
 "use strict";
 
-const ACTUALIZADO = "9 de diciembre de 2026";
-const ACTUALIZADO_ISO = "2026-12-09";
+const ACTUALIZADO = "14 de diciembre de 2026";
+const ACTUALIZADO_ISO = "2026-12-14";
 const ANIO = 2026;
 const DOMINIO = "https://calculanominas.es";
 
@@ -26,6 +26,8 @@ const PIE_ENLACES = `<p><a href="/aviso-legal.html">Aviso legal</a><a href="/pri
 const FUENTES = {
   aeat: ["Agencia Tributaria: algoritmo de cálculo de las retenciones de IRPF 2026",
     "https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf"],
+  aeat27: ["Agencia Tributaria: algoritmo de cálculo de las retenciones de IRPF 2027",
+    "https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2027/ALGORITMO_2027.pdf"],
   ss: ["Seguridad Social: bases y tipos de cotización 2026",
     "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537"],
   sepe: ["SEPE: cuantías anuales de las prestaciones por desempleo",
@@ -87,7 +89,9 @@ function pie(nota) {
 }
 
 function actualizado(fuentes) {
-  const f = fuentes.map((k) => `<a href="${FUENTES[k][1]}" rel="nofollow noopener" target="_blank">${FUENTES[k][0].split(":")[0]}</a>`);
+  const vistos = new Set();
+  const f = fuentes.filter((k) => { const n = FUENTES[k][0].split(":")[0]; if (vistos.has(n)) return false; vistos.add(n); return true; })
+    .map((k) => `<a href="${FUENTES[k][1]}" rel="nofollow noopener" target="_blank">${FUENTES[k][0].split(":")[0]}</a>`);
   const lista = f.length > 1 ? f.slice(0, -1).join(", ") + " y " + f[f.length - 1] : f[0];
   return `<p class="updated">Actualizado el ${ACTUALIZADO} · Datos oficiales de ${lista} · <a href="/como-calculamos/">Cómo calculamos</a></p>`;
 }

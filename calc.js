@@ -1,13 +1,14 @@
-/* Cálculo de sueldo neto 2026 (territorio común, España).
-   IRPF: algoritmo oficial de la AEAT para retenciones 2026.
-   Seguridad Social: tipos del trabajador 2026 (Régimen General). */
+/* Cálculo de sueldo neto 2026 y 2027 (territorio común, España).
+   IRPF: algoritmos oficiales de la AEAT para retenciones 2026 y 2027.
+   Seguridad Social: tipos del trabajador 2026 (Régimen General). Para 2027 solo cambia el MEI
+   (0,17 %, disp. trans. 43.ª LGSS); base máxima y cuota de solidaridad, las de 2026 hasta que
+   se publique la orden de cotización de 2027. */
 (function (global) {
   "use strict";
 
   var SS = {
     baseMaxMes: 5101.20,
     contComunes: 4.70,
-    mei: 0.15,
     desempleoIndef: 1.55,
     desempleoTemp: 1.60,
     fp: 0.10,
@@ -18,6 +19,14 @@
       { hasta: Infinity, tipo: 0.24 }
     ]
   };
+
+  // Parámetros que cambian por año. Opción anio: 2026 (por defecto) o 2027.
+  var ANIOS = {
+    2026: { mei: 0.15, redSmi: null },
+    // Algoritmo AEAT 2027: minoración de la cuota de retención (art. 85.3 RIRPF, RDL 38/2026)
+    2027: { mei: 0.17, redSmi: { importe: 1033.58, desde: 18004, hasta: 23171.89, pendiente: 0.20 } }
+  };
+  function params(anio) { return ANIOS[anio] || ANIOS[2026]; }
 
   var ESCALA = [
     [12450, 19], [20200, 24], [35200, 30], [60000, 37], [300000, 45], [Infinity, 47]
@@ -44,10 +53,10 @@
     return cuota;
   }
 
-  function cotizaciones(bruto, temporal) {
+  function cotizaciones(bruto, temporal, anio) {
     var mensual = bruto / 12;
     var base = Math.min(mensual, SS.baseMaxMes);
-    var tipo = SS.contComunes + SS.mei + (temporal ? SS.desempleoTemp : SS.desempleoIndef) + SS.fp;
+    var tipo = SS.contComunes + params(anio).mei + (temporal ? SS.desempleoTemp : SS.desempleoIndef) + SS.fp;
     var ordinaria = base * tipo / 100;
     var solidaridad = 0;
     if (mensual > SS.baseMaxMes) {
@@ -70,7 +79,7 @@
 
   /* opciones:
      bruto (€/año), pagas (12|14), edad, situacion (1|2|3), hijos, hijosMenores3,
-     hijosPorEntero (bool), discapacidad ("no"|"33"|"33mov"|"65"), temporal (bool) */
+     hijosPorEntero (bool), discapacidad ("no"|"33"|"33mov"|"65"), temporal (bool), anio (2026|2027) */
   function calcular(o) {
     var bruto = Math.max(0, +o.bruto || 0);
     var hijos = Math.max(0, Math.floor(+o.hijos || 0));
@@ -81,7 +90,9 @@
     var edad = +o.edad || 30;
     var disc = o.discapacidad || "no";
 
-    var ss = cotizaciones(bruto, !!o.temporal);
+    var anio = +o.anio === 2027 ? 2027 : 2026;
+    var P = params(anio);
+    var ss = cotizaciones(bruto, !!o.temporal, anio);
     var cot = ss.anual;
 
     // Otros gastos deducibles
@@ -114,6 +125,14 @@
     else if (disc === "33mov") minimo += 3000 + 3000;
     else if (disc === "33") minimo += 3000;
 
+    // Minoración de la cuota por rendimientos bajos (REDUSMI, solo 2027)
+    var redSmi = 0;
+    if (P.redSmi && bruto < P.redSmi.hasta) {
+      redSmi = bruto <= P.redSmi.desde ? P.redSmi.importe
+        : P.redSmi.importe - P.redSmi.pendiente * (bruto - P.redSmi.desde);
+      redSmi = r2(Math.max(0, redSmi));
+    }
+
     // Cuota de retención
     var cuota = 0, exento = false;
     var hIdx = Math.min(hijos, 2);
@@ -121,7 +140,7 @@
     if (limiteExento !== null && bruto <= limiteExento) {
       exento = true;
     } else {
-      cuota = Math.max(0, escala(base) - escala(minimo));
+      cuota = Math.max(0, escala(base) - escala(minimo) - redSmi);
       if (bruto <= 35200 && limiteExento !== null) {
         var limite43 = (bruto - limiteExento) * 0.43;
         if (cuota > limite43) cuota = limite43;
@@ -140,7 +159,7 @@
     var extra = pagas === 14 ? r2(brutoPaga - irpfPaga) : 0;
 
     return {
-      bruto: bruto, pagas: pagas,
+      anio: anio, bruto: bruto, pagas: pagas, reduccionSmi: redSmi,
       ssAnual: cot, ssMensual: ss.mensual, ssTipo: ss.tipo, solidaridad: ss.solidaridadAnual,
       otrosGastos: otros, reduccion: red20, base: r2(base), minimo: r2(minimo),
       cuota: r2(cuota), tipoIrpf: tipo, irpfAnual: irpf, exento: exento,

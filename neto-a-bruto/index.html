@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calculadora de neto a bruto 2026: ¿cuánto bruto es mi sueldo neto?</title>
-<meta name="description" content="Calcula qué salario bruto anual necesitas para cobrar el sueldo neto que quieres al mes en 2026, en 12 o 14 pagas. Con tabla de neto a bruto: ideal para negociar una oferta de trabajo.">
+<title>Calculadora de neto a bruto 2026 y 2027: ¿cuánto bruto es mi sueldo neto?</title>
+<meta name="description" content="Calcula qué salario bruto anual necesitas para cobrar el sueldo neto que quieres al mes en 2026 o 2027, en 12 o 14 pagas. Con tabla de neto a bruto: ideal para negociar una oferta de trabajo.">
 <link rel="canonical" href="https://calculanominas.es/neto-a-bruto/">
-<meta property="og:title" content="Calculadora de neto a bruto 2026">
+<meta property="og:title" content="Calculadora de neto a bruto 2026 y 2027">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://calculanominas.es/neto-a-bruto/">
 <meta property="og:site_name" content="CalculaNominas">
@@ -16,7 +16,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2514120482306577" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Calculadora de neto a bruto 2026","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"es-ES"},
+{"@type":"WebApplication","name":"Calculadora de neto a bruto 2026 y 2027","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"es-ES"},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"¿Cuánto es 1.500 euros netos en bruto?","acceptedAnswer":{"@type":"Answer","text":"Para una persona soltera sin hijos con contrato indefinido, cobrar 1.500 € netos al mes en 14 pagas equivale a unos 27.200 € brutos al año en 2026. En 12 pagas serían unos 22.100 € brutos."}},
 {"@type":"Question","name":"¿Por qué no basta con sumar un porcentaje al neto?","acceptedAnswer":{"@type":"Answer","text":"Porque el IRPF es progresivo: cuanto más ganas, mayor es el porcentaje que te retienen. Por eso hay que calcular el bruto aplicando el mismo procedimiento que usa Hacienda."}},
@@ -38,14 +38,20 @@
 </div></header>
 
 <main class="wrap">
-  <h1>Calculadora de neto a bruto 2026</h1>
+  <h1>Calculadora de neto a bruto 2026 y 2027</h1>
   <p class="lead">¿Quieres cobrar una cantidad concreta al mes? Descubre qué salario bruto anual tienes que pedir. Muy útil para negociar una oferta de trabajo.</p>
-  <p class="updated">Actualizado el 9 de diciembre de 2026 · Datos oficiales de <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf" rel="nofollow noopener" target="_blank">Agencia Tributaria</a> y <a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537" rel="nofollow noopener" target="_blank">Seguridad Social</a> · <a href="/como-calculamos/">Cómo calculamos</a></p>
+  <p class="updated">Actualizado el 14 de diciembre de 2026 · Datos oficiales de <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf" rel="nofollow noopener" target="_blank">Agencia Tributaria</a> y <a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537" rel="nofollow noopener" target="_blank">Seguridad Social</a> · <a href="/como-calculamos/">Cómo calculamos</a></p>
 
   <div class="grid">
     <form class="card" id="calc" onsubmit="return false" aria-label="Datos para el cálculo">
       <label for="neto">Sueldo neto que quieres cobrar al mes (€)</label>
       <input id="neto" type="text" inputmode="decimal" value="1500" autocomplete="off">
+
+      <label>Año de la nómina</label>
+      <div class="seg">
+        <label><input type="radio" name="anio" value="2026" checked><span>2026</span></label>
+        <label><input type="radio" name="anio" value="2027"><span>2027</span></label>
+      </div>
 
       <label>Número de pagas</label>
       <div class="seg">
@@ -89,7 +95,7 @@
         <tr><td>Retención de IRPF</td><td id="d-irpf"></td></tr>
         <tr class="total"><td>Neto anual</td><td id="d-neto"></td></tr>
       </table>
-      <p class="note">Cálculo orientativo para territorio común (no incluye País Vasco ni Navarra), con las retenciones de IRPF y las cotizaciones de 2026.</p>
+      <p class="note" id="nota-anio">Cálculo orientativo para territorio común (no incluye País Vasco ni Navarra), con las retenciones de IRPF y las cotizaciones de 2026.</p>
     </section>
   </div>
 
@@ -153,9 +159,10 @@
       <h2>Fuentes oficiales</h2>
       <ul>
         <li><a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf" rel="nofollow noopener" target="_blank">Agencia Tributaria: algoritmo de cálculo de las retenciones de IRPF 2026</a></li>
+        <li><a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2027/ALGORITMO_2027.pdf" rel="nofollow noopener" target="_blank">Agencia Tributaria: algoritmo de cálculo de las retenciones de IRPF 2027</a></li>
         <li><a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537" rel="nofollow noopener" target="_blank">Seguridad Social: bases y tipos de cotización 2026</a></li>
       </ul>
-      <p class="note">Revisamos la normativa cada semana. Última actualización: 9 de diciembre de 2026. <a href="/como-calculamos/">Cómo hacemos los cálculos</a>.</p>
+      <p class="note">Revisamos la normativa cada semana. Última actualización: 14 de diciembre de 2026. <a href="/como-calculamos/">Cómo hacemos los cálculos</a>.</p>
     </section>
   </article>
 </main>
@@ -184,7 +191,7 @@
     o.bruto=Math.ceil(hi); return SueldoNeto.calcular(o);
   }
   function leer(){
-    return {pagas:+document.querySelector('input[name="pagas"]:checked').value,
+    return {anio:+document.querySelector('input[name="anio"]:checked').value,pagas:+document.querySelector('input[name="pagas"]:checked').value,
       temporal:document.querySelector('input[name="contrato"]:checked').value==="temporal",
       edad:+$("edad").value||30,situacion:+$("situacion").value,hijos:+$("hijos").value||0};
   }
@@ -200,9 +207,15 @@
     $("d-ss").textContent="− "+eur.format(r.ssAnual);
     $("d-irpf").textContent="− "+eur.format(r.irpfAnual);
     $("d-neto").textContent=eur.format(r.netoAnual);
+    $("nota-anio").textContent=r.anio===2027
+      ?"Cálculo orientativo para territorio común (no incluye País Vasco ni Navarra), con el algoritmo de retenciones de IRPF de 2027 de la Agencia Tributaria (incluida la rebaja del Real Decreto-ley 38/2026 para sueldos de menos de 23.171,89 €) y el MEI de 2027 (0,17 %). Base máxima de cotización de 2026 hasta que se publique la de 2027."
+      :"Cálculo orientativo para territorio común (no incluye País Vasco ni Navarra), con las retenciones de IRPF y las cotizaciones de 2026.";
   }
   document.querySelectorAll("#calc input,#calc select").forEach(function(el){el.addEventListener("input",pintar);el.addEventListener("change",pintar)});
   var q=/[?&]neto=(\d+(?:[.,]\d+)?)/.exec(location.search); if(q) $("neto").value=q[1];
+  var qa=/[?&]anio=(2026|2027)/.exec(location.search);
+  var anioDef=qa?qa[1]:(new Date()>=new Date(2027,0,1)?"2027":"2026");
+  var rA=document.querySelector('input[name="anio"][value="'+anioDef+'"]'); if(rA) rA.checked=true;
   pintar();
 })();
 </script>
