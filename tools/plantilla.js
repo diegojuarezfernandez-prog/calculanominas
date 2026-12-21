@@ -2,8 +2,8 @@
    Las usa tools/generar.js. */
 "use strict";
 
-const ACTUALIZADO = "14 de diciembre de 2026";
-const ACTUALIZADO_ISO = "2026-12-14";
+const ACTUALIZADO = "21 de diciembre de 2026";
+const ACTUALIZADO_ISO = "2026-12-21";
 const ANIO = 2026;
 const DOMINIO = "https://calculanominas.es";
 
@@ -40,6 +40,10 @@ const FUENTES = {
     "https://www.seg-social.es/descarga/es/26112024guiacas"],
   reta: ["BOE: Real Decreto-ley 3/2026 (cotización de autónomos en 2026)",
     "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548"],
+  reta27: ["BOE: Real Decreto-ley 46/2026 (cotización de autónomos y bases máximas en 2027)",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2026-26373"],
+  it26: ["BOE: Real Decreto-ley 31/2026 (base reguladora de la baja médica desde el 1 de diciembre de 2026)",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2026-21872"],
   rdl13: ["BOE: Real Decreto-ley 13/2022 (sistema de cotización por ingresos reales y tablas de tramos)",
     "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12482"]
 };

@@ -174,7 +174,7 @@ function bajaMedica() {
   const preguntas = [
     ["¿Cuánto se cobra de baja por enfermedad común?", "Los tres primeros días no se cobra nada (salvo que tu convenio diga otra cosa). Del día 4 al 20 se cobra el 60 % de la base reguladora y, a partir del día 21, el 75 %."],
     ["¿Y si es un accidente de trabajo?", "El día del accidente la empresa te paga el salario completo y, desde el día siguiente, cobras el 75 % de la base reguladora, sin necesidad de haber cotizado un mínimo."],
-    ["¿Qué es la base reguladora de la baja?", "La base de cotización del mes anterior a la baja dividida entre 30 (si cobras por meses). Incluye la parte proporcional de las pagas extra, por eso suele ser algo mayor que tu nómina bruta mensual."],
+    ["¿Qué es la base reguladora de la baja?", "En las bajas que empiezan desde el 1 de diciembre de 2026, la base de cotización de dos meses antes de la baja dividida entre 30 (si cobras por meses): para una baja de diciembre se usa la de octubre. Si entraste en la empresa el mes anterior, se usa la de ese mes. Incluye la parte proporcional de las pagas extra, por eso suele ser algo mayor que tu nómina bruta mensual."],
     ["¿Quién me paga cuando estoy de baja?", "En enfermedad común, la empresa paga del día 4 al 15 y la Seguridad Social o la mutua desde el día 16, aunque normalmente lo sigues cobrando en la nómina porque la empresa lo adelanta (pago delegado)."],
     ["¿Cuántos días hay que haber cotizado?", "Para la baja por enfermedad común, 180 días en los últimos cinco años. Para el accidente de trabajo o la enfermedad profesional no se exige ningún periodo mínimo."],
     ["¿La baja tributa en el IRPF?", "Sí. La prestación por incapacidad temporal es un rendimiento del trabajo y lleva retención, y mientras estás de baja sigues cotizando a la Seguridad Social."]
@@ -209,7 +209,7 @@ ${T.cabecera()}
 
       <details class="more">
         <summary>Más opciones</summary>
-        <label for="base">Base de cotización del mes anterior (€) <span class="hint">(aparece en tu nómina; si la rellenas, se usa en lugar del salario)</span></label>
+        <label for="base">Base de cotización de dos meses antes (€) <span class="hint">(para una baja de diciembre, la de octubre; aparece en tu nómina; si la rellenas, se usa en lugar del salario)</span></label>
         <input id="base" type="text" inputmode="decimal" placeholder="Opcional">
       </details>
     </form>
@@ -230,7 +230,7 @@ ${T.cabecera()}
 
   <article>
     <h2>Cuánto se cobra de baja en ${ANIO}</h2>
-    <p>La prestación por incapacidad temporal se calcula sobre la <strong>base reguladora</strong>: la base de cotización del mes anterior a la baja dividida entre 30. El porcentaje depende del motivo y de los días que lleves de baja:</p>
+    <p>La prestación por incapacidad temporal se calcula sobre la <strong>base reguladora</strong>: la base de cotización de dos meses antes de la baja dividida entre 30 (para una baja que empieza en diciembre, la de octubre). Así es desde el 1 de diciembre de 2026 por el Real Decreto-ley 31/2026; antes se usaba la del mes anterior. El porcentaje depende del motivo y de los días que lleves de baja:</p>
     <div class="scroll"><table class="tabla">
       <tr><th>Motivo</th><th>Días</th><th>Porcentaje</th><th>Quién paga</th></tr>
       <tr><td rowspan="4">Enfermedad común o accidente no laboral</td><td>1 a 3</td><td>0 %</td><td>Nadie, salvo convenio</td></tr>
@@ -260,7 +260,7 @@ ${filas}
     <h2>Preguntas frecuentes</h2>
 ${T.faqHtml(preguntas)}
 
-    ${T.bloqueFuentes(["it", "lgss"])}
+    ${T.bloqueFuentes(["it26", "it", "lgss"])}
   </article>
 </main>
 
@@ -346,12 +346,12 @@ ${T.cabecera()}
     <p>Fuentes: ${fu("et")}; ${fu("aeat")}.</p>
 
     <h3><a href="/baja-medica/">Baja médica</a></h3>
-    <p>Los porcentajes de la prestación por incapacidad temporal (60 % del día 4 al 20 y 75 % desde el 21 en enfermedad común; 75 % desde el día siguiente en accidente de trabajo) sobre la base de cotización del mes anterior, con la base máxima de ${ANIO}.</p>
+    <p>Los porcentajes de la prestación por incapacidad temporal (60 % del día 4 al 20 y 75 % desde el 21 en enfermedad común; 75 % desde el día siguiente en accidente de trabajo) sobre la base de cotización de dos meses antes de la baja (Real Decreto-ley 31/2026), con la base máxima de ${ANIO}.</p>
     <p>Fuentes: ${fu("it")}; ${fu("lgss")}.</p>
 
     <h3><a href="/cuota-autonomos/">Cuota de autónomos</a></h3>
-    <p>Los rendimientos netos (ingresos menos gastos, con la deducción del 7 % o del 3 % para societarios) determinan el tramo de la tabla de cotización. En ${ANIO} se aplican los tramos de 2025 prorrogados, con un tipo del 31,5 %, la base mínima de 1.424,40 € para autónomos societarios y la tarifa plana de 80 € más el MEI. La previsión de 2027 usa los mismos tramos con el MEI al 1 % hasta que se apruebe la tabla oficial.</p>
-    <p>Fuentes: ${fu("reta")}; ${fu("rdl13")}.</p>
+    <p>Los rendimientos netos (ingresos menos gastos, con la deducción del 7 % o del 3 % para societarios) determinan el tramo de la tabla de cotización. En ${ANIO} se aplican los tramos de 2025 prorrogados, con un tipo del 31,5 %, la base mínima de 1.424,40 € para autónomos societarios y la tarifa plana de 80 € más el MEI. En 2027 se mantienen los mismos tramos (Real Decreto-ley 46/2026), con el MEI al 1 % y un tipo del 31,6 %.</p>
+    <p>Fuentes: ${fu("reta")}; ${fu("reta27")}; ${fu("rdl13")}.</p>
 
     <h2>Límites de los cálculos</h2>
     <ul>

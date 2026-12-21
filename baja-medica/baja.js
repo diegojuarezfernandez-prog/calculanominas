@@ -4,7 +4,8 @@
    (normalmente a través de la empresa, en pago delegado).
    Accidente de trabajo o enfermedad profesional: el día de la baja, salario íntegro a cargo de la empresa;
    desde el día siguiente, el 75 %.
-   Base reguladora diaria: base de cotización del mes anterior / 30 (salario mensual), que incluye
+   Base reguladora diaria: base de cotización de dos meses antes de la baja / 30 (salario mensual;
+   art. 171 LGSS, RDL 31/2026, bajas desde el 1-12-2026), que incluye
    la parte proporcional de las pagas extra. */
 (function (global) {
   "use strict";
@@ -12,7 +13,7 @@
   function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
 
   /* opciones:
-     bruto: salario bruto anual (€), o baseMensual: base de cotización del mes anterior (€)
+     bruto: salario bruto anual (€), o baseMensual: base de cotización de dos meses antes (€)
      tipo: "comun" | "profesional"
      dias: días naturales de baja
      complemento: true si el convenio complementa hasta el 100 % del salario */

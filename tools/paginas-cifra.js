@@ -13,23 +13,22 @@ const G = require("./paginas-guias.js");
 const TIPO_EMPRESA = 31.65;
 const costeEmpresa = (bruto) => bruto * (1 + TIPO_EMPRESA / 100);
 
-// Estimación de la retención de 2027 con las reglas de 2026 y la minoración del RDL 38/2026
+// Retención de 2027 con el algoritmo de la AEAT de 2027 (calc.js), para soltero sin hijos con contrato indefinido
 function retencion2027(r) {
   const d = G.deduccion2027(r.bruto);
-  const cuota = r.exento ? 0 : Math.max(0, r.cuota - d);
-  const tipo = r.bruto > 0 ? Math.floor(cuota / r.bruto * 10000 + 1e-9) / 100 : 0;
+  const tipo = SN.calcular({ bruto: r.bruto, pagas: r.pagas, edad: 30, situacion: 3, anio: 2027 }).tipoIrpf;
   return { deduccion: d, tipo, ahorro: r.bruto * (r.tipoIrpf - tipo) / 100 };
 }
 
 function bloque2027(r) {
   const e = retencion2027(r);
   if (r.bruto >= G.LIMITE_DED_2027) {
-    return `<p>Con ${eur(r.bruto)} brutos <strong>no te afecta la nueva deducción del IRPF</strong> de 2027, que solo se aplica a salarios de menos de 23.171,89 € al año. Lo que sí cambia es la cotización del MEI, que para el trabajador pasa del 0,15 % al 0,17 %: unos ${eur2(Math.min(r.bruto, 5101.2 * 12) * 0.0002)} más al año. La retención exacta de 2027 se conocerá cuando la Agencia Tributaria publique su algoritmo; actualizaremos esta página entonces.</p>`;
+    return `<p>Con ${eur(r.bruto)} brutos <strong>no te afecta la nueva deducción del IRPF</strong> de 2027, que solo se aplica a salarios de menos de 23.171,89 € al año. Lo que sí cambia es la cotización del MEI, que para el trabajador pasa del 0,15 % al 0,17 %: unos ${eur2(Math.min(r.bruto, 5101.2 * 12) * 0.0002)} más al año. El algoritmo de retenciones de 2027 de la Agencia Tributaria no cambia nada más para este sueldo.</p>`;
   }
   if (r.tipoIrpf === 0) {
     return `<p>Con ${eur(r.bruto)} brutos ya no tienes retención de IRPF en ${ANIO}, y en 2027 seguirás sin tenerla: además, la nueva deducción de ${eur2(e.deduccion)} del <a href="/guias/salario-minimo-2027-irpf/">Real Decreto-ley 38/2026</a> evita que tengas que pagar en la declaración de la renta. El salario mínimo sube a 18.004 € al año, así que si cobras el mínimo de tu convenio, comprueba que tu sueldo no quede por debajo.</p>`;
   }
-  return `<p>Con ${eur(r.bruto)} brutos tendrás derecho a la <strong>nueva deducción de ${eur2(e.deduccion)}</strong> que aprobó el <a href="/guias/salario-minimo-2027-irpf/">Real Decreto-ley 38/2026</a> para salarios de menos de 23.171,89 €, y la empresa tiene que restarla en la nómina desde enero. Con las tablas de ${ANIO}, tu retención bajaría del ${pct(r.tipoIrpf)} a aproximadamente el <strong>${pct(e.tipo)}</strong>: unos <strong>${eur(e.ahorro)} más netos al año</strong>. Es una estimación: la cifra definitiva dependerá del algoritmo de retenciones de 2027.</p>`;
+  return `<p>Con ${eur(r.bruto)} brutos tendrás derecho a la <strong>nueva deducción de ${eur2(e.deduccion)}</strong> que aprobó el <a href="/guias/salario-minimo-2027-irpf/">Real Decreto-ley 38/2026</a> para salarios de menos de 23.171,89 €, y la empresa tiene que restarla en la nómina desde enero. Con el algoritmo de 2027 de la Agencia Tributaria, tu retención baja del ${pct(r.tipoIrpf)} al <strong>${pct(e.tipo)}</strong>: unos <strong>${eur(e.ahorro)} más netos al año</strong>.</p>`;
 }
 
 const BRUTOS = [15000, 16000, 18000, 20000, 21000, 22000, 24000, 25000, 26000, 27000, 28000,
@@ -304,7 +303,7 @@ function paginaIndice() {
       `Depende del sueldo, de las pagas y de tu situación familiar. Para una persona soltera sin hijos con contrato indefinido, 20.000 € brutos al año son unos ${eur(calc(20000).netoMensual)} netos al mes en 14 pagas; 24.000 €, unos ${eur(r24.netoMensual)}; 30.000 €, unos ${eur(r30.netoMensual)}; y 40.000 €, unos ${eur(calc(40000).netoMensual)}. En la tabla tienes todas las cifras de 15.000 a 60.000 €, también en 12 pagas.`],
     ["¿Por qué el neto en 12 pagas es mayor cada mes?", `Porque las dos pagas extra se reparten entre las doce nóminas. El neto anual es el mismo: con 24.000 € son ${eur(r24.netoMensual)} al mes en 14 pagas más dos extras de ${eur(r24.pagaExtra)}, o ${eur(r24b.netoMensual)} al mes en 12 pagas.`],
     ["¿La tabla sirve para cualquier comunidad autónoma?", "Sirve para todo el territorio común. La retención de la nómina es la misma en todas las comunidades; lo que cambia según la comunidad es lo que pagas al final en la declaración de la renta. No sirve para el País Vasco ni Navarra, que tienen sus propias tablas."],
-    ["¿Cambiará la tabla en 2027?", `Sí. Con los salarios de menos de 23.171,89 € la retención bajará en enero por la nueva deducción del IRPF (lo explicamos en la <a href="/guias/salario-minimo-2027-irpf/">guía del salario mínimo de 2027</a>), y la cotización del MEI sube ligeramente. Actualizaremos la tabla en cuanto se publique el algoritmo de retenciones de 2027.`]
+    ["¿Cambiará la tabla en 2027?", `Sí. Con los salarios de menos de 23.171,89 € la retención bajará en enero por la nueva deducción del IRPF (lo explicamos en la <a href="/guias/salario-minimo-2027-irpf/">guía del salario mínimo de 2027</a>), y la cotización del MEI sube ligeramente. Puedes ver tu resultado de 2027 en la <a href="/">calculadora de sueldo neto</a>, que ya usa el algoritmo de 2027 de la Agencia Tributaria.`]
   ];
   const jsonld = { "@context": "https://schema.org", "@graph": [T.migas([["Inicio", "/"], ["Tabla de sueldos netos", path]]), T.faqJson(preguntas)] };
   return `${T.head({ title: titulo, desc, path, jsonld })}

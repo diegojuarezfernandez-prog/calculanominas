@@ -1,30 +1,30 @@
 /* Cálculo de sueldo neto 2026 y 2027 (territorio común, España).
    IRPF: algoritmos oficiales de la AEAT para retenciones 2026 y 2027.
-   Seguridad Social: tipos del trabajador 2026 (Régimen General). Para 2027 solo cambia el MEI
-   (0,17 %, disp. trans. 43.ª LGSS); base máxima y cuota de solidaridad, las de 2026 hasta que
-   se publique la orden de cotización de 2027. */
+   Seguridad Social: tipos del trabajador 2026 (Régimen General). Para 2027 (RDL 46/2026,
+   art. 3): MEI 0,17 % (disp. trans. 43.ª LGSS), cuota de solidaridad 1,38/1,50/1,75 % (disp. trans.
+   42.ª; parte del trabajador 0,23/0,25/0,29) y base máxima de 2026 + 4,7 % (3,5 % de las pensiones
+   más 1,2 puntos, disp. trans. 38.ª): 5.340,90 €, a confirmar en la orden de cotización de 2027. */
 (function (global) {
   "use strict";
 
   var SS = {
-    baseMaxMes: 5101.20,
     contComunes: 4.70,
     desempleoIndef: 1.55,
     desempleoTemp: 1.60,
-    fp: 0.10,
-    // Cuota de solidaridad: parte del trabajador por tramos de exceso sobre la base máxima
-    solidaridad: [
-      { hasta: 0.10, tipo: 0.19 },
-      { hasta: 0.50, tipo: 0.21 },
-      { hasta: Infinity, tipo: 0.24 }
-    ]
+    fp: 0.10
   };
+
+  // Cuota de solidaridad: parte del trabajador por tramos de exceso sobre la base máxima
+  function solidaridad(a, b, c) {
+    return [{ hasta: 0.10, tipo: a }, { hasta: 0.50, tipo: b }, { hasta: Infinity, tipo: c }];
+  }
 
   // Parámetros que cambian por año. Opción anio: 2026 (por defecto) o 2027.
   var ANIOS = {
-    2026: { mei: 0.15, redSmi: null },
+    2026: { baseMaxMes: 5101.20, mei: 0.15, solidaridad: solidaridad(0.19, 0.21, 0.24), redSmi: null },
     // Algoritmo AEAT 2027: minoración de la cuota de retención (art. 85.3 RIRPF, RDL 38/2026)
-    2027: { mei: 0.17, redSmi: { importe: 1033.58, desde: 18004, hasta: 23171.89, pendiente: 0.20 } }
+    2027: { baseMaxMes: 5340.90, mei: 0.17, solidaridad: solidaridad(0.23, 0.25, 0.29),
+      redSmi: { importe: 1033.58, desde: 18004, hasta: 23171.89, pendiente: 0.20 } }
   };
   function params(anio) { return ANIOS[anio] || ANIOS[2026]; }
 
@@ -54,17 +54,17 @@
   }
 
   function cotizaciones(bruto, temporal, anio) {
-    var mensual = bruto / 12;
-    var base = Math.min(mensual, SS.baseMaxMes);
-    var tipo = SS.contComunes + params(anio).mei + (temporal ? SS.desempleoTemp : SS.desempleoIndef) + SS.fp;
+    var mensual = bruto / 12, P = params(anio);
+    var base = Math.min(mensual, P.baseMaxMes);
+    var tipo = SS.contComunes + P.mei + (temporal ? SS.desempleoTemp : SS.desempleoIndef) + SS.fp;
     var ordinaria = base * tipo / 100;
     var solidaridad = 0;
-    if (mensual > SS.baseMaxMes) {
-      var exceso = mensual - SS.baseMaxMes, prev = 0;
-      for (var i = 0; i < SS.solidaridad.length; i++) {
-        var lim = SS.solidaridad[i].hasta * SS.baseMaxMes;
+    if (mensual > P.baseMaxMes) {
+      var exceso = mensual - P.baseMaxMes, prev = 0;
+      for (var i = 0; i < P.solidaridad.length; i++) {
+        var lim = P.solidaridad[i].hasta * P.baseMaxMes;
         var tramo = Math.min(exceso, lim) - prev;
-        if (tramo > 0) solidaridad += tramo * SS.solidaridad[i].tipo / 100;
+        if (tramo > 0) solidaridad += tramo * P.solidaridad[i].tipo / 100;
         prev = lim;
         if (exceso <= lim) break;
       }

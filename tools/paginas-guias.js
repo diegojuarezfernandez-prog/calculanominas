@@ -174,11 +174,11 @@ ${filas}
     <p>Como ves, el efecto se nota sobre todo entre 18.000 y 22.000 €. Con ${num(20000)} € brutos, por ejemplo, la retención pasa del ${pct(r20.tipoIrpf)} al ${pct(r20b.tipoIrpf)}: unos ${eur(r20.irpfAnual - r20b.irpfAnual)} menos de retención al año en la nómina.</p>
 
     <h2>Qué no cambia</h2>
-    <p>Las cotizaciones a la Seguridad Social no dependen de esta medida. En 2027 el MEI sube al 1 % (la parte del trabajador pasa del 0,15 % al 0,17 %, según el calendario ya fijado en la ley), pero la orden de cotización de 2027 con la base máxima todavía no se ha publicado. Tampoco cambian la escala general del IRPF ni los tipos de los demás tramos de renta.</p>
-    <p>El real decreto-ley ya está en vigor, pero tiene que ser convalidado por el Congreso (o por la Diputación Permanente) en los 30 días siguientes a su publicación. Si cambiara algo, actualizaremos esta guía.</p>
+    <p>Las cotizaciones a la Seguridad Social no dependen de esta medida. En 2027 el MEI sube al 1 % (la parte del trabajador pasa del 0,15 % al 0,17 %, según el calendario ya fijado en la ley), y la base máxima de cotización sube a unos 5.340,90 € al mes (Real Decreto-ley 46/2026), a falta de la orden de cotización que fije la cifra exacta. Tampoco cambian la escala general del IRPF ni los tipos de los demás tramos de renta.</p>
+    <p>El real decreto-ley está en vigor y la Diputación Permanente del Congreso lo convalidó el 26 de noviembre de 2026.</p>
 
     <h2>Calcula tu caso</h2>
-    <p>Mientras se publican las tablas de 2027, puedes ver tu sueldo neto actual con la <a href="/">calculadora de sueldo neto</a> o consultar la <a href="/sueldo-neto/">tabla de sueldos netos</a>, que ya incluye una estimación para 2027 en cada cifra hasta 23.000 €.</p>`;
+    <p>Elige 2027 en la <a href="/">calculadora de sueldo neto</a> para ver tu nómina de enero, o consulta la <a href="/sueldo-neto/">tabla de sueldos netos</a>, con lo que cambia en 2027 en cada cifra.</p>`;
     return { html, preguntas, fuentes: [FUENTE_SMI27, FUENTE_RDL38, F("aeat"), FUENTE_LIRPF] };
   }
 });
@@ -366,7 +366,7 @@ GUIAS.push({
       <tr><th>Beneficio anual</th><th>Rendimiento neto al mes</th><th>Tramo</th><th>Cuota mínima al mes</th></tr>
 ${ejemplos}
     </table></div>
-    <p>Puedes calcular tu caso exacto, con la opción de tarifa plana y la previsión de 2027, en la <a href="/cuota-autonomos/">calculadora de cuota de autónomos</a>. Si te equivocas en la previsión no pasa nada grave: puedes cambiarla hasta seis veces al año y la Seguridad Social regulariza cuando conoce tus ingresos reales.</p>
+    <p>Puedes calcular tu caso exacto, con la opción de tarifa plana y las cuotas de 2027, en la <a href="/cuota-autonomos/">calculadora de cuota de autónomos</a>. Si te equivocas en la previsión no pasa nada grave: puedes cambiarla hasta seis veces al año y la Seguridad Social regulariza cuando conoce tus ingresos reales.</p>
 
     <h2>Los impuestos de cada trimestre</h2>
     <p>Una vez dado de alta, cada trimestre tendrás que presentar normalmente dos modelos en Hacienda:</p>
@@ -415,7 +415,7 @@ GUIAS.push({
     <p>Cuando estás de baja no cobras tu sueldo, sino una <strong>prestación por incapacidad temporal</strong> que es un porcentaje de tu <strong>base reguladora</strong>. Cuánto cobras depende del motivo de la baja y del día en que estés. Vamos con las reglas y un ejemplo con un sueldo de ${eur(b)} brutos al año.</p>
 
     <h2>La base reguladora</h2>
-    <p>Es la <strong>base de cotización del mes anterior a la baja</strong> dividida entre 30. Como incluye la parte proporcional de las pagas extra, con ${eur(b)} al año es ${eur2(r.base)} al mes, es decir, <strong>${eur2(r.diaria)} al día</strong>. El tope es la base máxima de cotización (${eur2(Baja.BASE_MAX)} al mes en ${ANIO}).</p>
+    <p>Es la <strong>base de cotización de dos meses antes de la baja</strong> dividida entre 30: si la baja empieza en diciembre, la de octubre. Esta regla se aplica a las bajas que empiezan desde el 1 de diciembre de 2026 (Real Decreto-ley 31/2026); antes se usaba la del mes anterior. Como incluye la parte proporcional de las pagas extra, con ${eur(b)} al año es ${eur2(r.base)} al mes, es decir, <strong>${eur2(r.diaria)} al día</strong>. El tope es la base máxima de cotización (${eur2(Baja.BASE_MAX)} al mes en ${ANIO}).</p>
 
     <h2>Enfermedad común o accidente no laboral</h2>
     <div class="scroll"><table class="tabla">
@@ -442,7 +442,7 @@ ${filas}
     <p>La prestación tributa en el IRPF como el sueldo, así que tendrá su retención. Durante la baja sigues cotizando a la Seguridad Social, y la empresa también, de modo que la baja no reduce tu cotización para el paro ni para la jubilación.</p>
 
     <p>Calcula tu caso, con tu sueldo, el tipo de baja y los días, en la <a href="/baja-medica/">calculadora de baja médica</a>.</p>`;
-    return { html, preguntas, fuentes: [F("it"), F("lgss")] };
+    return { html, preguntas, fuentes: [F("it26"), F("it"), F("lgss")] };
   }
 });
 
