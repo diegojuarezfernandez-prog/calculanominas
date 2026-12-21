@@ -2,13 +2,16 @@
    2026: tablas de 2025 prorrogadas (RDL 3/2026, art. 3), con la base máxima de los tramos 11 y 12
    igualada al tope del Régimen General (5.101,20 €). Tipo 31,50 %: contingencias comunes 28,30 +
    profesionales 1,30 + cese de actividad 0,90 + formación 0,10 + MEI 0,90.
-   2027: PROVISIONAL. La tabla de 2027 no está aprobada; se usa la de 2026 con el MEI al 1 % (31,60 %).
+   2027: tabla oficial (RDL 46/2026, art. 3.4: se prorrogan las tablas de 2025) con el MEI al 1 % (31,60 %).
+   La base máxima de los tramos 11 y 12 es el tope del Régimen General de 2027 (2026 + 4,7 %: 5.340,90 €) y la
+   base mínima de societarios sube con el SMI (1.286 € + 1/6 = 1.500,33 €); la orden de cotización de 2027
+   puede ajustar esas dos cifras unos céntimos.
    Autónomos societarios y familiares colaboradores: deducción del 3 % (7 % el resto) y base mínima
-   de 1.424,40 € en 2026 (base mínima del grupo 7 del Régimen General). */
+   de 1.424,40 € en 2026 y 1.500,33 € en 2027 (base mínima del grupo 7 del Régimen General). */
 (function (global) {
   "use strict";
 
-  // [rendimiento neto mensual hasta (incluido), base mínima, base máxima, tabla, número de tramo]
+  // [rendimiento neto mensual hasta (incluido), base mínima, base máxima (null = tope del año), tabla, número de tramo]
   var TABLA = [
     [670, 653.59, 718.94, "reducida", 1],
     [900, 718.95, 900.00, "reducida", 2],
@@ -23,12 +26,12 @@
     [3190, 1437.91, 3190.00, "general", 8],
     [3620, 1519.61, 3620.00, "general", 9],
     [4050, 1601.31, 4050.00, "general", 10],
-    [6000, 1732.03, 5101.20, "general", 11],
-    [Infinity, 1928.10, 5101.20, "general", 12]
+    [6000, 1732.03, null, "general", 11],
+    [Infinity, 1928.10, null, "general", 12]
   ];
   var ANIOS = {
-    2026: { tipo: 31.50, mei: 0.90, provisional: false, baseSocietario: 1424.40, smi: 17094 },
-    2027: { tipo: 31.60, mei: 1.00, provisional: true, baseSocietario: 1424.40, smi: 18004 }
+    2026: { tipo: 31.50, mei: 0.90, tope: 5101.20, pendienteOrden: false, baseSocietario: 1424.40, smi: 17094 },
+    2027: { tipo: 31.60, mei: 1.00, tope: 5340.90, pendienteOrden: true, baseSocietario: 1500.33, smi: 18004 }
   };
   var TARIFA_PLANA = 80, BASE_MEI_TARIFA = 960.78;
 
@@ -52,14 +55,14 @@
     var rendAnual = beneficio * (1 - ded / 100);
     var rendMes = rendAnual / 12;
     var i = tramoDe(rendMes), t = TABLA[i];
-    var baseMin = t[1], baseMax = t[2];
+    var baseMin = t[1], baseMax = t[2] === null ? a.tope : t[2];
     if (o.societario && baseMin < a.baseSocietario) baseMin = a.baseSocietario;
     if (baseMax < baseMin) baseMax = baseMin;
     var cuotaMin = r2(baseMin * a.tipo / 100), cuotaMax = r2(baseMax * a.tipo / 100);
     var tarifa = r2(TARIFA_PLANA + trunc2(BASE_MEI_TARIFA * a.mei / 100));
     var cuota = o.tarifaPlana ? tarifa : cuotaMin;
     return {
-      anio: +o.anio === 2027 ? 2027 : 2026, provisional: a.provisional, tipo: a.tipo,
+      anio: +o.anio === 2027 ? 2027 : 2026, pendienteOrden: a.pendienteOrden, tipo: a.tipo,
       deduccion: ded, rendAnual: r2(rendAnual), rendMes: r2(rendMes),
       indice: i, tabla: t[3], tramo: t[4], desde: i === 0 ? 0 : TABLA[i - 1][0], hasta: t[0],
       baseMin: baseMin, baseMax: baseMax, cuotaMin: cuotaMin, cuotaMax: cuotaMax,

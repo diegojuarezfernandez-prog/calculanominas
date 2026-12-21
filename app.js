@@ -44,7 +44,7 @@
       n27.textContent = r.anio !== 2027 ? "" :
         "2027: algoritmo de retenciones de 2027 de la Agencia Tributaria y MEI del 0,17 %." +
         (r.reduccionSmi > 0 ? " Incluye la nueva rebaja de " + eur.format(r.reduccionSmi) + " en la retención para sueldos de menos de 23.171,89 € (Real Decreto-ley 38/2026)." : "") +
-        (r.solidaridad > 0 ? " La base máxima y la cuota de solidaridad son las de 2026 hasta que se publique la orden de cotización de 2027." : "");
+        (r.solidaridad > 0 ? " Base máxima de cotización de 5.340,90 € al mes y cuota de solidaridad de 2027 (Real Decreto-ley 46/2026); la orden de cotización puede ajustar la base unos céntimos." : "");
     }
     var b = r.bruto || 1;
     $("b-neto").style.width = (r.netoAnual / b * 100) + "%";
