@@ -2,8 +2,8 @@
    Las usa tools/generar.js. */
 "use strict";
 
-const ACTUALIZADO = "21 de diciembre de 2026";
-const ACTUALIZADO_ISO = "2026-12-21";
+const ACTUALIZADO = "25 de diciembre de 2026";
+const ACTUALIZADO_ISO = "2026-12-25";
 const ANIO = 2026;
 const DOMINIO = "https://calculanominas.es";
 

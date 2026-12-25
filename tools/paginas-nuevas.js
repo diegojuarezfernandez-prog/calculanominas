@@ -338,7 +338,7 @@ ${T.cabecera()}
     <p>Fuente: ${fu("et")}.</p>
 
     <h3><a href="/paro/">Paro</a></h3>
-    <p>La prestación es el 70 % de la base reguladora los primeros 180 días y el 60 % después, con los mínimos y máximos que publica el SEPE sobre el IPREM de ${ANIO} (600 € al mes). La duración sale de la tabla oficial de días cotizados en los últimos seis años.</p>
+    <p>La prestación es el 70 % de la base reguladora los primeros 180 días y el 60 % después, con los mínimos y máximos que publica el SEPE sobre el IPREM vigente (600 € al mes). La duración sale de la tabla oficial de días cotizados en los últimos seis años.</p>
     <p>Fuentes: ${fu("sepe")}; ${fu("lgss")}.</p>
 
     <h3><a href="/paga-extra/">Paga extra</a></h3>

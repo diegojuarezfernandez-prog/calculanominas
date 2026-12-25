@@ -449,7 +449,7 @@ ${filas}
 // 7. Paro
 GUIAS.push({
   slug: "cuanto-paro-me-corresponde",
-  titulo: `Cuánto paro me corresponde y durante cuánto tiempo (${ANIO})`,
+  titulo: `Cuánto paro me corresponde y durante cuánto tiempo (2027)`,
   corto: "Cuánto paro me corresponde",
   desc: "Cómo se calcula la prestación por desempleo: requisitos, días de paro según lo cotizado, el 70 % y el 60 % de la base reguladora, los topes mínimo y máximo y ejemplos con distintos sueldos.",
   resumen: "Requisitos, tabla de duración, porcentajes, topes mínimo y máximo y ejemplos calculados.",
@@ -474,7 +474,7 @@ GUIAS.push({
       ["¿Puedo cobrar el paro y trabajar a la vez?", "Con un trabajo a tiempo parcial, sí: el paro se reduce en proporción a la jornada. Con un trabajo a jornada completa, la prestación se suspende y la puedes retomar después si el nuevo contrato dura menos de un año."]
     ];
     const html = `
-    <p>La prestación contributiva por desempleo, lo que todos llamamos <strong>el paro</strong>, depende de dos cosas: <strong>cuánto has cotizado</strong>, que decide cuánto tiempo la cobras, y <strong>por cuánto has cotizado</strong>, que decide cuánto cobras al mes. Estas son las reglas de ${ANIO}.</p>
+    <p>La prestación contributiva por desempleo, lo que todos llamamos <strong>el paro</strong>, depende de dos cosas: <strong>cuánto has cotizado</strong>, que decide cuánto tiempo la cobras, y <strong>por cuánto has cotizado</strong>, que decide cuánto cobras al mes. Estas son las reglas de 2027.</p>
 
     <h2>Requisitos</h2>
     <ul>
@@ -500,7 +500,7 @@ ${dur}
     <p>Con una base de 1.600 € al mes, serían ${eur2(e.primeros.bruto)} al mes los seis primeros meses y ${eur2(e.despues.bruto)} después.</p>
 
     <h2>Topes mínimo y máximo</h2>
-    <p>La cuantía nunca puede bajar de un mínimo ni pasar de un máximo, que dependen del IPREM y de tus hijos. Con jornada completa en ${ANIO}:</p>
+    <p>La cuantía nunca puede bajar de un mínimo ni pasar de un máximo, que dependen del IPREM y de tus hijos. Con jornada completa en 2027:</p>
     <div class="scroll"><table class="tabla">
       <tr><th>Situación</th><th>Mínimo al mes</th><th>Máximo al mes</th></tr>
       <tr><td>Sin hijos</td><td>${eur2(r0.min)}</td><td>${eur2(r0.max)}</td></tr>
@@ -514,7 +514,7 @@ ${dur}
       <tr><th>Sueldo bruto anual</th><th>Base reguladora</th><th>Primeros 6 meses</th><th>Desde el mes 7</th></tr>
 ${ej}
     </table></div>
-    <p>Como ves, a partir de unos 30.000 € al año el tope máximo hace que todos cobren lo mismo. A estas cantidades se les resta la cotización a tu cargo (un ${pct(4.85)} de la base reguladora) y la retención de IRPF que corresponda.</p>
+    <p>Como ves, a partir de unos 24.500 € al año el tope máximo hace que todos cobren lo mismo. A estas cantidades se les resta la cotización a tu cargo (un ${pct(4.87)} de la base reguladora) y la retención de IRPF que corresponda.</p>
 
     <h2>Cómo pedirlo</h2>
     <ol>

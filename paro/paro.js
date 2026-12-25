@@ -1,14 +1,16 @@
-/* Prestación contributiva por desempleo 2026 (SEPE). IPREM 2026 = 600 €/mes. */
+/* Prestación contributiva por desempleo 2027 (SEPE). IPREM = 600 €/mes: sin norma que lo cambie
+   para 2027 (comprobado el 25/12/2026). */
 (function (global) {
   "use strict";
   var IPREM = 600, IPREM16 = IPREM * 7 / 6; // 700 € con prorrata de pagas
-  var BASE_MAX = 5101.20;
+  var BASE_MAX = 5340.90; // la misma que calc.js para 2027, a confirmar en la orden de cotización
   var TABLA = [ // [días cotizados desde, días de prestación]
     [2160, 720], [1980, 660], [1800, 600], [1620, 540], [1440, 480], [1260, 420],
     [1080, 360], [900, 300], [720, 240], [540, 180], [360, 120]
   ];
-  // Cotización del beneficiario 2026: 4,70 % contingencias comunes + 0,15 % MEI (SEPE, cuantías anuales)
-  var COTIZ = 0.0485;
+  // Cotización del beneficiario 2027: 4,70 % contingencias comunes + 0,17 % MEI (proyecto de orden de
+  // cotización de 2027, 18/12/2026; disp. trans. 43.ª LGSS)
+  var COTIZ = 0.0487;
   function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
 
   function duracion(diasCotizados) {

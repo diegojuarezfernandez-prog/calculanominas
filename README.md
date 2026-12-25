@@ -7,7 +7,7 @@ Web estática con calculadoras laborales y fiscales para España (2026):
 | Sueldo neto | `index.html` | `calc.js` (algoritmo de retenciones AEAT 2026 + cotizaciones SS 2026) |
 | Neto a bruto | `neto-a-bruto/index.html` | usa `calc.js` (búsqueda binaria) |
 | Finiquito e indemnización | `finiquito/index.html` | `finiquito/finiquito.js` |
-| Paro | `paro/index.html` | `paro/paro.js` (IPREM 2026) |
+| Paro | `paro/index.html` | `paro/paro.js` (2027) |
 | Paga extra de Navidad | `paga-extra/index.html` (generada) | `paga-extra/paga.js` + `calc.js` |
 | Baja médica | `baja-medica/index.html` (generada) | `baja-medica/baja.js` |
 | Cuota de autónomos | `cuota-autonomos/index.html` (generada) | `cuota-autonomos/cuota.js` (tramos 2026 y 2027) |
